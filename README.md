@@ -12,8 +12,7 @@
 
   <h3>Field Notes</h3>
 
-  <video src='assets/Ezreal_Original_Move_8.mp4' controls></video>
-  <p>— 'Who needs a map?'</p>
+  <p>— "Who needs a map?"</p>
 
   <hr>
 </div>
