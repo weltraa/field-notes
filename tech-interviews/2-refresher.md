@@ -19,11 +19,11 @@ pair every element of $S$ with one and only one element of $T$, with none
 missing.
 
 > [!NOTE]
-> **Surjective:** No unused elements in the codomain.
-> **Injective:** No repeated outputs.
-> **Bijective:** Exactly one preimage for every element of the codomain. These 
-> preserve information because they make possible to move from the image back to 
-> the domain, inverse of a function.
+> - **Surjective:** No unused elements in the codomain.
+> - **Injective:** No repeated outputs.
+> - **Bijective:** Exactly one preimage for every element of the codomain. These 
+> **preserve information** because they make possible to 
+> **move from the image back to the domain**, **inverse** of a function.
 
 > [!IMPORTANT]
 > Functions need not be onto or one-to-one [e.g. $f(x)=x^2$]
