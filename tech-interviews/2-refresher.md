@@ -37,27 +37,46 @@ $(g\circ f)(s)=g(f(s))$ for every $s\in S$.
 
 ## Algorithm analysis
 
-### Growth of functions
+An *algorithm* is a finite sequence of instructions for solving a problem.
 
-In order to analyze an algorithm's efficiency, we can represent its running time
-as a mathematical function $T(n)$, where $n$ is the input size and $T(n)$ the
-time required to process it.
+For example, suppose we want to add up the numbers in an array.
 
-Our interest is to determine
-**how execution time grows as a function of the input size**.
+```python
+def sum_array(array):
+  total = 0
 
-Although we can sometimes determine the exact running time of an algorithm, 
-the extra precision is not usually worth the effort of computing it, since 
-lower-order terms become relatively insignificant and constant factors do not 
-affect the order of growth.
+  for element in array:
+    total = total + element
 
-By studying the behavior of this function as the input size grows indefinitely, 
-we are studying the *asymptotic efficiency* of the algorithm. The term 
+  return total
+```
+
+Now, consider three different inputs:
+
+- $A = [4, 8]$
+- $B = [1, 3, 5, 7, 9]$
+- $C = [1, 2, 3, ..., 1000000]$
+
+Although the algorithm remains unchanged, it performs two additions for $A$,
+five for $B$, and one million for $C$. These counts suggest a **relationship
+between** the **size of an input** and the **time** the algorithm takes 
+**to process it**.
+
+We can model the algorithm's running time as a function $T(n)$ of the input
+size $n$. In this example, $n$ is the number of elements in the array.
+
+To study the algorithm's *asymptotic efficiency*, we examine how $T(n)$
+grows as $n$ approaches infinity. The term
 **asymptotic** reflects our interest in how the function grows rather than in 
 its exact value for any particular input size. 
 This allows us to compare different solutions independently of hardware-specific 
 characteristics and other implementation details, assuming a common model of 
 computation.
+
+Although we can sometimes determine the exact running time of an algorithm, 
+the extra precision is not usually worth the effort of computing it, since 
+lower-order terms become relatively insignificant and constant factors do not 
+affect the order of growth.
 
 ### Asymptotic notation
 
