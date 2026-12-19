@@ -41,7 +41,9 @@ Constant factors do not affect that order, and lower-order terms become
 less significant as $n$ grows. We still need to decide **what counts as a
 unit of work**.
 
-### The RAM model
+### Foundations of cost analysis
+
+#### The RAM model
 
 The *random-access machine* (RAM) gives us a common model of computation
 for comparing algorithms. It abstracts away hardware details such as
@@ -66,7 +68,7 @@ time when the operands and results fit in a word. An increment such as
 `i = i + 1` combines two operations, addition and assignment. It still takes
 constant time because the number of operations is fixed.
 
-### The cost of executing a statement
+#### The cost of executing a statement
 
 If the statement on line $i$ takes constant time, we use $c_i$ to denote
 the cost of executing it **once**. Why give each line its own constant?
@@ -102,7 +104,7 @@ so can the work required for a single addition.
 > Before assigning a constant cost \(c_i\) to a statement, ask yourself, 
 > “Can a bigger input make this line do more work each time it runs?”
 
-### The fundamental principle of cost analysis
+#### The fundamental principle of cost analysis
 
 We've introduced two key quantities.
 
@@ -123,6 +125,73 @@ $$
 
 An algorithm's running time is the sum of the contributions of all the
 statements it executes.
+
+### Analyzing an algorithm by hand
+
+```text
+SUM(A, n)
+
+1   sum = 0
+2   i = 1
+3   while i ≤ n
+4     sum = sum + A[i]
+5     i = i + 1  
+6   return sum
+```
+#### 1. Build cost table
+
+| LOC | Instruction | Cost | Frequency | Contribution |
+|---:|---|---:|---:|---:|
+| 1 | `suma = 0` | $c_1$ | $1$ | $c_1$ |
+| 2 | `i = 1` | $c_2$ | $1$ | $c_2$ |
+| 3 | `while i ≤ n` | $c_3$ | $n+1$ | $c_3(n+1)$ |
+| 4 | `suma = suma + A[i]` | $c_4$ | $n$ | $c_4n$ |
+| 5 | `i = i + 1` | $c_5$ | $n$ | $c_5n$ |
+| 6 | `return suma` | $c_6$ | $1$ | $c_6$ |
+
+Adding the contributions in the last column gives us the cost function $T(n)$:
+
+$$
+T(n)=c_1+c_2+c_3(n+1)+c_4n+c_5n+c_6
+$$
+
+#### 2. Separate fixed and per-element costs
+
+Let’s group the contributions that recur for each array element and
+separate them from those that occur only once. The term $c_3(n+1)$
+includes both, so we’ll first expand it using the distributive property.
+
+<!-- TODO: Link "distributive property" to its section in 1-prelim-math.md. -->
+
+$$
+\begin{aligned}
+T(n) &= c_1 + c_2 + c_3(n + 1) + c_4n + c_5n + c_6\\
+     &= c_1 + c_2 + c_3n + c_3 + c_4n + c_5n + c_6\\
+     &= \underbrace{(c_3+c_4+c_5)}_{a\,=\,\text{cost per element}}\,n
+      + \underbrace{(c_1+c_2+c_3+c_6)}_{b\,=\,\text{fixed cost}}
+\end{aligned}
+$$
+
+$$
+\boxed{T(n)=an+b}
+$$
+
+> Why does $c_3$ appear in both $a$ and $b$?
+>
+> Of the $n+1$ checks on line 3, the first $n$ succeed. Each successful
+> check ($c_3$) lets `SUM` process one element of `A` by adding `A[i]` to
+> `sum` ($c_4$) and incrementing `i` ($c_5$). These three steps cost
+> $a=c_3+c_4+c_5$ per element, or $an$ for all $n$ elements.
+>
+> The final check fails and ends the loop. The two initializations on
+> lines 1 and 2, this final check, and the return on line 6 each happen
+> once, even when the array is empty. Together they account for the
+> fixed cost $b=c_1+c_2+c_3+c_6$.
+
+<!-- TODO: In "Asymptotic notation", explain why T(n) = an + b grows
+     linearly when a > 0 and stays constant when a = 0. -->
+
+#### Summary
 
 ### Asymptotic notation
 
