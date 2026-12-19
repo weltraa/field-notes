@@ -73,10 +73,71 @@ This allows us to compare different solutions independently of hardware-specific
 characteristics and other implementation details, assuming a common model of 
 computation.
 
-Although we can sometimes determine the exact running time of an algorithm, 
-the extra precision is not usually worth the effort of computing it, since 
-lower-order terms become relatively insignificant and constant factors do not 
-affect the order of growth.
+We rarely need the exact running time to determine its order of growth.
+Constant factors do not affect that order, and lower-order terms become
+less significant as $n$ grows. We still need to decide **what counts as a
+unit of work**.
+
+### The RAM model
+
+The *random-access machine* (RAM) gives us a common model of computation
+for comparing algorithms. It abstracts away hardware details such as
+processor speed and the effects of caching and virtual memory.
+
+We make five assumptions about this abstract machine.
+
+1. It has a single processor.
+2. It executes instructions one at a time, in sequence.
+3. It can access any memory location directly by its address.
+4. Each elementary operation takes **constant time**.
+5. Memory is divided into *words*. Each word holds a limited number of bits,
+   enough to store an index into the input.
+
+What does **constant time** mean? The cost of **one execution** is independent
+of the input size. Suppose `A` is an array of $n$ numbers, each stored in
+one word. Random access lets us read `A[i]` without visiting the preceding
+elements. Doubling $n$ leaves the cost of that single access unchanged.
+
+Assignments, comparisons, additions, and subtractions also take constant
+time when the operands and results fit in a word. An increment such as
+`i = i + 1` combines two operations, addition and assignment. It still takes
+constant time because the number of operations is fixed.
+
+### The cost of executing a statement
+
+If the statement on line $i$ takes constant time, we use $c_i$ to denote
+the cost of executing it **once**. Why give each line its own constant?
+
+Consider two statements. Let `A` be an array of word-sized values with valid
+indices `j` and `j + 1`.
+
+| Line | Statement | Work performed | Cost per execution |
+|---:|---|---|---:|
+| 1 | `x = 5` | Store a value in `x` | $c_1$ |
+| 2 | `A[j + 1] = A[j]` | Read, compute the next index, and write | $c_2$ |
+
+The second statement may require more work than the first. Both costs
+remain constant as the array grows, even if $c_1 \ne c_2$. We can leave
+their values symbolic when determining the order of growth.
+
+Now consider a single line of Python that copies a list `A` of length $n$.
+
+```python
+B = A.copy()
+```
+
+One execution of this statement copies $n$ references into a new list.
+Doubling $n$ doubles the number of references copied. Similarly, `sum(A)`
+and `max(A)` scan the list, and the work performed by `A.sort()` depends
+on the input.
+
+Even `x = a + b` requires a closer look when `a` and `b` are arbitrarily
+large integers. If the number of words needed to represent them grows,
+so can the work required for a single addition.
+
+> [!IMPORTANT]
+> Before assigning a constant cost \(c_i\) to a statement, ask yourself, 
+> “Can a bigger input make this line do more work each time it runs?”
 
 ### Asymptotic notation
 
