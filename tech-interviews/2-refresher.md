@@ -102,6 +102,28 @@ so can the work required for a single addition.
 > Before assigning a constant cost \(c_i\) to a statement, ask yourself, 
 > “Can a bigger input make this line do more work each time it runs?”
 
+### The fundamental principle of cost analysis
+
+We've introduced two key quantities.
+
+- $n$ is the input size.
+- $c_i$ is the fixed cost of executing the statement on line $i$ once.
+
+We still need a third quantity.
+
+**How many times is each statement executed?**
+
+We call this number the statement's *execution frequency*, $f_i$.
+Our analysis rests on a simple principle. We multiply the cost of a single
+execution by the number of times the statement runs.
+
+$$
+\boxed{\text{Contribution of line } i = c_i \cdot f_i}
+$$
+
+An algorithm's running time is the sum of the contributions of all the
+statements it executes.
+
 ### Asymptotic notation
 
 The analysis introduces a notation that focuses on how that time increases with 
