@@ -7,6 +7,7 @@ set may themselves be sets.
 $$
 A=\{1,2,5\}=\{5,1,2\}=\{1,1,2,5,5\}
 $$
+
 A set can be defined by *extension* by listing its members, or by 
 *comprehension* by specifying a property that all its members, and only its 
 members, have in common.
