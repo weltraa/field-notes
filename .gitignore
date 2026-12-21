@@ -1,3 +1,7 @@
-CS101/
 .private/
 .obsidian/
+.vscode/
+
+CS101/
+tech-interviews/*
+!tech-interviews/2.refresher.md
