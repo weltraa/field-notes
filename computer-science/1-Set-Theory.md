@@ -61,6 +61,8 @@ $$
 > since it has no member that could be missing from any of them. 
 > In particular, $\emptyset\subseteq\emptyset$.
 
+^subset-properties
+
 The *power set* of $A$, written as $\mathcal P(A)$, is the set of 
 **all the subsets** of $A$, including $\emptyset$ and $A$ itself.
 
