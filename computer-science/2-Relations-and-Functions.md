@@ -8,13 +8,13 @@ element of the two sets.
 
 $$
 A \times B =
-\left\{
+\left\lbrace
 \begin{aligned}
-  &(1,a), (1,b), \\
-  &(2,a), (2,b), \\
+  &(1,a), (1,b), \cr
+  &(2,a), (2,b), \cr
   &(3,a), (3,b)
 \end{aligned}
-\right\}
+\right\rbrace
 $$
 
 ### n-ary Relations
@@ -37,7 +37,7 @@ $R = A \times B$. This is called the *universal relation*, also known as
 the *total relation*.
 
 > [!IMPORTANT]
-> Recall from [[1-Set-Theory#^subset-properties|Set Theory]] that the empty
+> Recall from [Set Theory](1-Set-Theory.md#properties) that the empty
 > set is a subset of every set and every set is a subset of itself. This is
 > why both $\emptyset$ and $A \times B$ are binary relations from $A$ to $B$.
 

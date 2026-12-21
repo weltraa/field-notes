@@ -16,7 +16,7 @@ members, have in common.
 
 $$
 \begin{aligned}
- E&=\lbrace 0, 2, 4, 6, 8, 10, 12, 14, 16, 18 \rbrace\\
+ E&=\lbrace 0, 2, 4, 6, 8, 10, 12, 14, 16, 18 \rbrace \cr
  &=\lbrace x\in W\mid x<20\land x\bmod 2=0 \rbrace
 \end{aligned}
 $$
@@ -28,11 +28,11 @@ The second form is known as *set builder notation*.
 The number of members of a set is known as *cardinality*, and is denoted by 
 **$|A|$**. Sets may be of infinite cardinality. A set with no elements, that is,
 a set whose **cardinality is zero**, is called an *empty set* and is denoted by 
-$\emptyset$ or $\{\}$.
+$\emptyset$ or $\lbrace\rbrace$.
 
 > [!IMPORTANT]
-> $\emptyset \ne \{ \emptyset \}$. The former is the empty set and has 
-> cardinality $0$; the latter is a set whose only element is the empty
+> $\emptyset \ne \lbrace \emptyset \rbrace$. The former is the empty set
+> and has cardinality $0$; the latter is a set whose only element is the empty
 > set and therefore has cardinality $1$.
 
 ### Subsets, Supersets and Power Sets
@@ -56,12 +56,14 @@ $$
 
 <!-- TODO: Add image that illustrates this. -->
 
->[!IMPORTANT]
->Every set is a subset of itself. The empty set is a subset of every set, 
+#### Properties
+
+> [!IMPORTANT]
+> Every set is a subset of itself. The empty set is a subset of every set,
 > since it has no member that could be missing from any of them. 
 > In particular, $\emptyset\subseteq\emptyset$.
 
-^subset-properties
+#### Power sets
 
 The *power set* of $A$, written as $\mathcal P(A)$, is the set of 
 **all the subsets** of $A$, including $\emptyset$ and $A$ itself.
@@ -76,7 +78,7 @@ The *cardinality* of $\mathcal P(A)$ is the **number of subsets** of $A$.
 
 $$
 \begin{aligned}
-A &= \{1, 2, 3\}\\
+A &= \lbrace 1, 2, 3 \rbrace \cr
 |\mathcal P(A)| &= 2^{|A|} = 2^3 = 8
 \end{aligned}
 $$
