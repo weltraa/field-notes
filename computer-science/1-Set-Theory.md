@@ -5,7 +5,9 @@ are called *members*, are **unique** and have **no ordering**. The elements of a
 set may themselves be sets.
 
 $$
-A=\{1,2,5\}=\{5,1,2\}=\{1,1,2,5,5\}
+A = \lbrace 1,2,5 \rbrace
+  = \lbrace 5,1,2 \rbrace
+  = \lbrace 1,1,2,5,5 \rbrace
 $$
 
 A set can be defined by *extension* by listing its members, or by 
@@ -14,8 +16,8 @@ members, have in common.
 
 $$
 \begin{aligned}
-E&=\{0,2,4,6,8,10,12,14,16,18\}\\
- &=\{x\in W\mid x<20\land x\bmod 2=0\}
+ E&=\lbrace 0, 2, 4, 6, 8, 10, 12, 14, 16, 18 \rbrace\\
+ &=\lbrace x\in W\mid x<20\land x\bmod 2=0 \rbrace
 \end{aligned}
 $$
 
