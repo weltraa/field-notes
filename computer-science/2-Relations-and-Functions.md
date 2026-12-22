@@ -2,9 +2,9 @@
 
 ### Cartesian Product
 
-Given two sets, $A = \lbrace 1,2,3 \rbrace$ and $B = \lbrace a,b \rbrace$, then
-the *Cartesian product* is the **set of all possible pairings** between the
-element of the two sets.
+Given two sets, $A = \lbrace 1,2,3 \rbrace$ and $B = \lbrace a,b \rbrace$,
+their *Cartesian product* $A \times B$ is the **set of all ordered pairs**
+$(x,y)$ where $x \in A$ and $y \in B$.
 
 $$
 A \times B =
@@ -15,6 +15,15 @@ A \times B =
   &(3,a), (3,b)
 \end{aligned}
 \right\rbrace
+$$
+
+How did we get six pairs? For each of the three elements of $A$, we have
+two pairs, one with $a$ and one with $b$. In general, the *cardinality* of
+the Cartesian product of two finite sets is the **product of their
+cardinalities**.
+
+$$
+|A \times B| = |A| \cdot |B| = 3 \cdot 2 = 6
 $$
 
 ### $n$-ary Relations
@@ -49,15 +58,39 @@ elements of $A$ are paired with which elements of $B$.
 If $(x,y) \in R$, we write $x \mathrel{R} y$ and say that $x$ *is related to*
 $y$ by $R$.
 
+How many binary relations can we form from the six pairs in $A \times B$?
+Consider $(1,a)$. We can either include it in $R$ or leave it out. We have
+the same **two choices** for each of the remaining five pairs, giving us
+$2^6 = 64$ possible relations.
+
+Each subset of $A \times B$ gives us a different relation. To count all
+the binary relations from a finite set $A$ to a finite set $B$, we need
+only find the cardinality of the *power set* of $A \times B$.
+
+$$
+|\mathcal P(A \times B)| = 2^{|A \times B|} = 2^{|A| \cdot |B|}
+$$
+
 What if we take **both elements of each pair from the same set** $A$?
 We then have a *binary relation on* $A$, that is, $R \subseteq A \times A$.
+For instance, pairing each number in $A$ with every larger number in $A$
+gives us
 
 $$
 R = \lbrace (1,2), (1,3), (2,3) \rbrace
 $$
 
-The rule can even depend on just the first element of each pair. For the
-sets $A$ and $B$ above, suppose $x \mathrel{R} y$ if and only if $x > 3$.
+This is just one of the possible relations on $A$. To count them all, we
+can use the same formula with $B = A$. We now have $3 \cdot 3 = 9$ ordered
+pairs to choose from.
+
+$$
+|\mathcal P(A \times A)| = 2^{|A|^2} = 2^9 = 512
+$$
+
+Now consider the six pairs in $A \times B$ again. What if our rule depends
+only on the first element of each pair? Suppose $x \mathrel{R} y$ if and
+only if $x > 3$.
 Since the largest element of $A$ is $3$, **none of the six pairs** satisfy
 the rule, so $R = \emptyset$. We still have a binary relation, called the
 *empty relation*.
