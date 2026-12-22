@@ -17,7 +17,27 @@ A \times B =
 \right\rbrace
 $$
 
-### n-ary Relations
+### $n$-ary Relations
+
+The ordered pair $(1,a)$ above is an example of a *tuple*, that is, a
+**finite, ordered list** of elements called *components*.
+
+What if we add another $1$ to the pair? Depending on whether we place it
+before or after $a$, we get two different ordered triples.
+
+$$
+(1,1,a) \ne (1,a,1)
+$$
+
+Although each triple contains only two distinct elements, it has **three
+components** since $1$ appears twice.
+
+An *$n$-ary relation* is a set of ordered tuples, each consisting of
+**$n$ components**. The number of components in each tuple is called
+the *arity* or *degree* of the relation.
+
+For instance, a relation consisting of ordered pairs has an arity of
+$2$, while one consisting of ordered triples has an arity of $3$.
 
 #### Binary relation
 
