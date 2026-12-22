@@ -23,10 +23,21 @@ $$
 
 A *binary relation* $R$ from $A$ to $B$ is 
 **any subset of the Cartesian product** $A \times B$ (that is, 
-$R \subseteq A \times B$). It can be described by a **rule** that determines
-which elements of $A$ are paired with which elements of $B$.
+$R \subseteq A \times B$). We can use **any rule** that determines which
+elements of $A$ are paired with which elements of $B$.
 
-Suppose $R$ consists of all pairs $(x,y) \in A \times B$ for which $x > 3$.
+If $(x,y) \in R$, we write $x \mathrel{R} y$ and say that $x$ *is related to*
+$y$ by $R$.
+
+What if we take **both elements of each pair from the same set** $A$?
+We then have a *binary relation on* $A$, that is, $R \subseteq A \times A$.
+
+$$
+R = \lbrace (1,2), (1,3), (2,3) \rbrace
+$$
+
+The rule can even depend on just the first element of each pair. For the
+sets $A$ and $B$ above, suppose $x \mathrel{R} y$ if and only if $x > 3$.
 Since the largest element of $A$ is $3$, **none of the six pairs** satisfy
 the rule, so $R = \emptyset$. We still have a binary relation, called the
 *empty relation*.
@@ -43,4 +54,9 @@ the *total relation*.
 
 ### Functions
 
-*Functions* are a kind of binary relation.
+In the examples above, the empty relation pairs $1$ with neither $a$ nor $b$,
+while the universal relation pairs it with both. What if we pair $1$ with
+just one of them and do the same for $2$ and $3$?
+
+A *function* from $A$ to $B$ is a binary relation that pairs **each element
+of $A$ with exactly one element of $B$**.
