@@ -26,34 +26,71 @@ Represents a **logical entity** having two values, called `true` and `false`.
 
 #### The `number` type
 
-The `number` type represents the **double-precision 64-bit** format 
-(IEEE 754-2008)
+The `number` type uses the **64-bit double-precision binary floating-point
+format** (binary64) defined in IEEE 754-2008.
 
 ##### Values and limits
 
-| Property               | Value                 |
-|------------------------|-----------------------|
-| Maximum finite value   | ±1.7976931348623e+308 |
-| Minimum positive value | 5e-324                |
-| Minimum positive normal| 2^-1022               |
-| Safe integer range     | ±(2^53 - 1)           |
-| Precision              | 53 significant bits   |
-| Special values         | +0, -0, ±Infinity, NaN|
+| Property | Value |
+|---|:---:|
+| Maximum finite value | $2^{1024} - 2^{971}$ ($\approx 1.80 \times 10^{308}$) |
+| Minimum positive value | $1 / 2^{1074}$ ($\approx 4.94 \times 10^{-324}$) |
+| Minimum positive normal | $1 / 2^{1022}$ ($\approx 2.23 \times 10^{-308}$) |
+| Safe integer range | −9,007,199,254,740,991 to 9,007,199,254,740,991 ($-2^{53} + 1$ to $2^{53} - 1$) |
+| Precision | 53 significant bits for normal numbers |
+| Special values | `+0`, `-0`, `Infinity`, `-Infinity`, `NaN` |
+
+There are $2^{64} - 2^{53}$ **finite values**, half with each sign. For
+every positive finite number there is a negative one of the same
+magnitude. Zero itself has two representations, `+0` and `-0`.
+
+- `+0` is **positive zero**. We get it when we write `0`.
+- `-0` is **negative zero**. Multiplying `0` by `-1` gives us `-0`.
+  Both zeros compare equal, so `+0 === -0` is `true`.
+- `Infinity` is **positive infinity**. It is greater than every finite
+  number. For instance, `1 / 0` gives us `Infinity`.
+- `-Infinity` is **negative infinity**. It is less than every finite
+  number. For instance, `-1 / 0` gives us `-Infinity`.
+- `NaN` stands for **Not-a-Number**. We get it when an operation has
+  no defined numeric result, as in `0 / 0`.
+
+Why does the safe integer range stop at $2^{53} - 1$?
+
+- We can represent an integer **exactly** when no rounding is needed.
+  This holds for every integer from $-2^{53}$ to $2^{53}$, including
+  both ends.
+- An integer is **safe** if we can represent it exactly and no other
+  integer rounds to it.
+
+Suppose we start at 9,007,199,254,740,991 and count one step at a time.
+
+1. Adding one gives us 9,007,199,254,740,992 ($2^{53}$) exactly.
+2. Adding one again should give us 9,007,199,254,740,993, but JavaScript
+   rounds it back to 9,007,199,254,740,992.
+
+Both integers give us the same `number` value. This is why the last
+**safe** integer is one step below $2^{53}$.
 
 ##### Literals and construction
 
 ```javascript
-42          // Decimal
-3.14        // Fractional
-1e3         // Scientific notation
-0b1010      // Binary
-0o12        // Octal
-0xFF        // Hexadecimal
-1_000_000   // Numeric separator
-```
+42;          // Decimal
+3.14;        // Fractional
+1e3;         // Scientific notation
+0b1010;      // Binary
+0o12;        // Octal
+0xFF;        // Hexadecimal
+1_000_000;   // Numeric separator
 
-In the global scope, the **identifier** `NaN` denotes the special
-numeric value *Not-a-Number*.
+NaN;         // Global identifier for Not-a-Number
+Infinity;    // Global identifier for positive infinity (+∞)
++Infinity;   // Same value as Infinity
+-Infinity;   // Negative infinity (−∞)
+
+0;           // Positive zero
++0;          // Same value as 0
+-0;          // Negative zero
+```
 
 ##### Operations and conversions
 
@@ -63,9 +100,20 @@ numeric value *Not-a-Number*.
 - Validation: `Number.isNaN()`, `Number.isFinite()`,
   `Number.isInteger()`, `Number.isSafeInteger()`.
 - Formatting: `toFixed()`, `toPrecision()`, `toString()`.
-- Bitwise operations use fixed-width 32-bit integers.
+
+Some operations first convert a `number` to a **fixed-width integer**.
+
+- Bitwise operations on `number` values use 32-bit integers. For
+  instance, bitwise OR (`|`) converts both operands to signed integers
+  from $-2^{31}$ through $2^{31} - 1$.
+- Assigning a `number` to an element of a `Uint16Array` converts it to
+  an unsigned 16-bit integer, from $0$ through $2^{16} - 1$.
 
 ##### Pitfalls
+
+Although `+0` and `-0` compare equal, `1 / +0` gives `Infinity` while
+`1 / -0` gives `-Infinity`. Dividing zero by zero gives `NaN`, which
+is itself a value of the `number` type.
 
 ```javascript
 0.1 + 0.2           // 0.30000000000000004
@@ -86,60 +134,73 @@ Number(undefined)   // NaN
 
 ##### Representation
 
-IEEE 754 binary64:
+Of the 64 bits in binary64, one encodes the *sign*, 11 encode the
+*exponent* and 52 encode the *fraction*. The exponent bias is 1023.
 
-- Sign: 1 bit.
-- Exponent: 11 bits.
-- Fraction: 52 bits.
-- Exponent bias: 1023.
-- Normal numbers have an implicit leading 1.
-- Subnormal numbers allow representation closer to zero.
-- Rounding: round to nearest, ties to even.
-- Overflow may produce infinity.
-- Tiny nonzero results may round to signed zero.
+- When all 11 exponent bits are set to 1 and the fraction is zero,
+  the sign bit determines whether the value is `Infinity` or `-Infinity`.
 - A `NaN` encoding has all 11 exponent bits set to 1 and a nonzero
   fraction. The sign bit can be either 0 or 1. In ECMAScript, all
   $2(2^{52} - 1) = 2^{53} - 2$ encodings represent **a single value**.
 
-Internal storage is implementation-dependent.
+Whether external code can distinguish these `NaN` encodings depends on
+the implementation. The bits we read from an `ArrayBuffer` may differ
+from those the JavaScript engine uses internally for the same value.
 
-##### Pending
+The two infinities and the encodings of `NaN` account for $2^{53}$
+bit patterns. Excluding both zeros as well leaves $2^{64} - 2^{53} - 2$
+**finite nonzero values**. We can express each one in the form
 
-In some implementations, external code might be able to detect a difference between various Not-a-Number values, but such behaviour is implementation-dependent; to ECMAScript code, all NaN values are indistinguishable from each other.
+$$
+s \cdot m \cdot 2^e
+$$
 
- The bit pattern that might be observed in an ArrayBuffer (see 24.1) after a Number value has been stored into it is not necessarily the same as the internal representation of that Number value used by the ECMAScript implementation.
+where $s$ is either $+1$ or $-1$, $m$ is a positive integer called the
+*significand* and $e$ is an integer called the *exponent*.
 
+| Kind | Significand | Exponent | Number of values |
+|---|---|---|---|
+| Normal | $2^{52} \leq m < 2^{53}$ | $-1074 \leq e \leq 971$ | $2^{64} - 2^{54}$ |
+| Subnormal | $1 \leq m < 2^{52}$ | $e = -1074$ | $2^{53} - 2$ |
 
- There are two other special values, called positive Infinity and negative Infinity. For brevity, these values are also referred to for expository purposes by the symbols +∞ and −∞, respectively. (Note that these two infinite Number values are produced by the program expressions +Infinity (or simply Infinity) and -Infinity.)
+For **normal numbers**, the leading $1$ of $m$ is implicit. The 52
+bits of the fraction therefore give us **53 bits of precision**.
 
-The other 18437736874454810624 (that is, 264−253) values are called the finite numbers. Half of these are positive numbers and half are negative numbers; for every finite positive Number value there is a corresponding negative value having the same magnitude.
+If $E$ is the unsigned integer in the exponent field of a normal
+number, subtracting the bias gives us $E - 1023$. Writing the
+significand as an integer moves the binary point 52 places to the
+right, so $e = E - 1023 - 52$.
 
-Note that there is both a positive zero and a negative zero. For brevity, these values are also referred to for expository purposes by the symbols +0 and −0, respectively. (Note that these two different zero Number values are produced by the program expressions +0 (or simply 0) and -0.)
+The smallest positive normal number is $2^{52} \cdot 2^{-1074} = 2^{-1022}$.
+For **subnormal numbers**, we keep $e = -1074$ and allow smaller
+values of $m$. When $m = 1$ and $s = +1$, we get $2^{-1074}$.
 
-The 18437736874454810622 (that is, 264−253−2) finite nonzero values are of two kinds:
+To round an exact nonzero real number $x$, we start with the finite
+values and count zero only once. To account for **overflow**, we also
+consider two hypothetical values, $\pm 2^{1024} = \pm 2^{53} \cdot 2^{971}$.
 
-18428729675200069632 (that is, 264−254) of them are normalized, having the form
-s × m × 2e
+We choose the value **nearest** to $x$. If two values are equally
+close, we choose the one with an **even significand**. This rule is
+called *round to nearest, ties to even*.
 
-where s is +1 or −1, m is a positive integer less than 253 but not less than 252, and e is an integer ranging from −1074 to 971, inclusive.
+The last bit of $m$ tells us whether the significand is even ($0$)
+or odd ($1$). For this purpose, both zeros and the two hypothetical
+values have even significands.
 
-The remaining 9007199254740990 (that is, 253−2) values are denormalized, having the form
-s × m × 2e
+- If we choose zero, it takes the sign of $x$. For instance,
+  $-2^{-1075}$ rounds to `-0`.
+- If we choose $2^{1024}$ or $-2^{1024}$, the result is `Infinity`
+  or `-Infinity`, respectively.
 
-where s is +1 or −1, m is a positive integer less than 252, and e is −1074.
+Why does adding $1$ to $2^{53}$ give us $2^{53}$ again? The exact
+sum lies halfway between two consecutive representable numbers.
 
-Note that all the positive and negative integers whose magnitude is no greater than 253 are representable in the Number type (indeed, the integer 0 has two representations, +0 and -0).
+$$
+\begin{aligned}
+2^{53} &= 2^{52} \cdot 2^1 \cr
+2^{53} + 2 &= (2^{52} + 1) \cdot 2^1
+\end{aligned}
+$$
 
-A finite number has an odd significand if it is nonzero and the integer m used to express it (in one of the two forms shown above) is odd. Otherwise, it has an even significand.
-
-In this specification, the phrase “the Number value for x” where x represents an exact nonzero real mathematical quantity (which might even be an irrational number such as π) means a Number value chosen in the following manner. Consider the set of all finite values of the Number type, with −0 removed and with two additional values added to it that are not representable in the Number type, namely 21024 (which is +1 × 253 × 2971) and −21024 (which is −1 × 253 × 2971). Choose the member of this set that is closest in value to x. If two values of the set are equally close, then the one with an even significand is chosen; for this purpose, the two extra values 21024 and −21024 are considered to have even significands. Finally, if 21024 was chosen, replace it with +∞; if −21024 was chosen, replace it with −∞; if +0 was chosen, replace it with −0 if and only if x is less than zero; any other chosen value is used unchanged. The result is the Number value for x. (This procedure corresponds exactly to the behaviour of the IEEE 754-2008 “round to nearest, ties to even” mode.)
-
-Some ECMAScript operators deal only with integers in specific ranges such as −231 through 231−1, inclusive, or in the range 0 through 216−1, inclusive. These operators accept any value of the Number type but first convert each such value to an integer value in the expected range. See the descriptions of the numeric conversion operations in 7.1.
-
-
-Zero has two representations, `+0` and `-0`. Although they compare equal,
-`1 / +0` gives **positive infinity** (`Infinity`), while `1 / -0` gives
-**negative infinity** (`-Infinity`).
-
-Dividing zero by zero gives `NaN` (*Not-a-Number*), which is itself a
-value of the `number` type.
+Only the first significand is even, so $2^{53} + 1$ rounds to $2^{53}$.
+This makes $2^{53} - 1$ the **largest safe integer**.
