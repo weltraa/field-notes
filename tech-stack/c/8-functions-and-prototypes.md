@@ -46,6 +46,22 @@ Parameter names help the reader but can be omitted in a prototype.
 `int restock(int, int);` describes the same function. If we move
 the full definition above `main`, it supplies the prototype too.
 
+**What does the prototype leave out?** An application programming
+interface (API) also needs a **contract**. Document it next to
+the declaration so callers can use the function without reading
+its body.
+
+- **Before the call** (precondition), both counts must be
+  nonnegative and their sum must fit in an `int`. Once we know
+  both are nonnegative, check `incoming <= INT_MAX - current`
+  using `<limits.h>`.
+- **After the call** (postcondition), we get the new count and
+  the caller's original count stays unchanged.
+
+If invalid deliveries are routine, let the function
+[report failure](./26-error-handling-and-assertions.md#recognizing-failure-c89)
+before adding.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Arguments and return values <sup>C89</sup>

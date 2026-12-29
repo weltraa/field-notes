@@ -96,6 +96,23 @@ For string equality, write `strcmp(a, b) == 0`. With pointers,
 can leave the destination without a terminator when the source
 length reaches the limit. It also pads shorter copies with zeros.
 
+**How should a caller size a buffer?** Suppose our shop offers
+`size_t shop_label(char *out, size_t capacity, const char *name);`.
+We can give it a contract that lets the caller choose the storage.
+
+| Call with the string `"tea"` | Return value | Effect |
+|---|---|---|
+| `shop_label(NULL, 0, "tea")` | `4` | Ask for the required bytes, including `'\0'`. |
+| `shop_label(out, 3, "tea")` | `4` | Leave the buffer unchanged. |
+| `shop_label(out, 4, "tea")` | `4` | Write all four bytes. |
+
+Require a valid string and, for positive capacity, that many
+writable bytes. Compute `strlen(name) + 1` before writing. If it
+fits, `memmove` also handles overlap. Check each API's convention.
+[`snprintf`](./23-standard-input-and-output.md#formatting-into-a-buffer-c99)
+<sup>C99</sup> excludes the terminator from its return count and
+can write a partial result.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Removing a line ending <sup>C89</sup>

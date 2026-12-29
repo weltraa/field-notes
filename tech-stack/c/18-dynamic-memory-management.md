@@ -141,6 +141,15 @@ int main(void)
 Give each allocation an **owner** responsible for releasing it.
 A function that only reads the caller's array usually borrows it.
 
+**Which function releases a result?** A pointer's type alone
+can't tell us. Read the contract for the function that returned it.
+
+| Result | What the caller owes |
+|---|---|
+| `new_counters(3)` above | Call `free` on the returned allocation when finished. |
+| [`bin_create(3)`](./22-header-files-and-modular-programming.md#an-opaque-handle-c89) | Call `bin_destroy`. This lets the library change allocators or release other resources later. |
+| `strchr(name, 'a')` | The result, if present, borrows storage from `name`. Keep that storage alive. |
+
 | Mistake | Consequence |
 |---|---|
 | Lose the last pointer to a live allocation | Memory leak. |

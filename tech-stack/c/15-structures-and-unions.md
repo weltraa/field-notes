@@ -60,6 +60,13 @@ even when all the fields have equal values.
 
 </details>
 
+**Should a library publish the fields?** A caller that creates
+an array of `struct Product` uses the size of each record to find
+the next one. Adding a field can change that distance. Rebuild
+both sides after a layout change. If the representation needs to
+evolve independently, let the library keep the definition behind
+an [opaque handle](./22-header-files-and-modular-programming.md#an-opaque-handle-c89).
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Tracking the value in a union <sup>C89</sup>
@@ -134,6 +141,13 @@ where we need it. Omitting `.cents` gives the gift a price of zero.
 If we take its address, the object's lifetime matters. A compound
 literal inside a function lives until execution leaves its enclosing
 block. At file scope it lasts for the whole program.
+
+**What about a function with several switches?** A call like
+`ship(tea, 1, 0)` leaves the reader guessing. Give the options
+names with `struct Shipping { int express; int insured; };`.
+Then `ship(tea, (struct Shipping){ .express = 1 })` makes the
+choice visible. This works well when zero is a sensible default
+for each omitted option.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

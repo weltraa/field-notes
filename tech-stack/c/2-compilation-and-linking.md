@@ -104,6 +104,25 @@ shows how to build and link two source files.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+### Changing a library <sup>C89</sup>
+
+Suppose a checkout program uses [`boxes_needed`](./22-header-files-and-modular-programming.md#the-public-interface-c89).
+Its **API** describes what the caller can use and expect. The
+**ABI** (application binary interface) describes how compiled code
+exchanges arguments and results on a particular platform.
+
+| Will the old client still work? | What to check |
+|---|---|
+| Source compatibility | Compile the old `checkout.c` with the new header. Renaming `boxes_needed` without keeping its old name breaks the call. |
+| Binary compatibility | Link the original `checkout.o` with the new library. Changing a parameter type can break the calling convention even if the linker finds the name. |
+| Behavioral compatibility | Run the old tests. If six cups should fill one box, check `0`, `6` and `7` cups. A new capacity can change the result while both builds succeed. |
+
+If customers need a choice of capacity, add a separate operation
+and keep `boxes_needed` as a wrapper using six. Test both entry
+points. A successful link alone cannot verify the ABI.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ---
 
 ← [1. Program structure](./1-program-structure.md) · [Contents](./README.md#contents) · [3. Data types and limits](./3-data-types-and-limits.md) →

@@ -84,11 +84,72 @@ with `%lu`. Use `%zu` <sup>C99</sup> to print `size_t` directly.
 <summary><strong>Under the hood</strong> · What does a function pointer remember?</summary>
 
 The pointer identifies the function to call. It doesn't capture
-local variables from the caller. If a rule needs a threshold that
-can change, add a threshold parameter to the callback and let the
-loop pass it along with each value.
+local variables from the caller. A separate argument can carry
+the state that changes between calls.
 
 </details>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Passing context to a callback <sup>C89</sup>
+
+Which items can we buy in order before the next one costs too
+much? Pass the budget as **context**. The loop hands it to the
+callback without needing to know what it contains.
+
+`budget.c` <sup>C89</sup>
+
+```c
+#include <stdio.h>
+
+typedef int (*Accept)(unsigned int price, void *context);
+
+static int spend(unsigned int price, void *context)
+{
+    unsigned int *left = context;
+
+    if (price > *left) {
+        return 0;
+    }
+    *left -= price;
+    return 1;
+}
+
+static size_t buy(const unsigned int prices[], size_t count,
+                  Accept accept, void *context)
+{
+    size_t i;
+
+    for (i = 0; i < count; ++i) {
+        if (!accept(prices[i], context)) {
+            break;
+        }
+    }
+    return i;
+}
+
+int main(void)
+{
+    unsigned int prices[] = { 3, 4, 2 };
+    unsigned int budget = 5;
+    size_t count = sizeof prices / sizeof prices[0];
+    size_t bought = buy(prices, count, spend, &budget);
+
+    printf("%lu %u\n", (unsigned long)bought, budget); /* => 1 2 */
+    return 0;
+}
+```
+
+- **Order and stopping rule.** We spend 3, then decline 4.
+  Returning zero stops the loop, so we never try the last item.
+- **Type and lifetime.** `spend` expects a writable `unsigned int`.
+  `buy` keeps no pointer after it returns, so a local budget works.
+- **Reentrancy.** Another callback could call `buy` again with a
+  separate budget. Each call has its own loop index and context.
+
+If an API saves callbacks for later, document when they stop.
+Keep the context alive until the last callback finishes, including
+any call already in progress when we unregister.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

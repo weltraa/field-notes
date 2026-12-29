@@ -58,8 +58,23 @@ int main(void)
 ```
 
 The function returns `1` for success, yet `each` holds `0`.
-With zero people it returns `0` before dividing. The caller must
-check the status before reading `each`.
+With zero people or a null pointer, `share` returns `0` before
+dividing and leaves any supplied output untouched. Check the
+status before reading `each`. Here it has no initial value.
+
+**How do we test that promise?** Start each test with
+`unsigned int each = 99;` so an accidental write is easy to spot.
+Check both the return value and the output.
+
+| Call | Status | `each` afterward |
+|---|---|---|
+| `share(2, 0, &each)` | `0` | `99` |
+| `share(2, 1, &each)` | `1` | `2` |
+| `share(2, 3, &each)` | `1` | `0` |
+| `share(2, 1, NULL)` | `0` | `99` (no output supplied) |
+
+Keeping diagnostics in `main` lets another caller retry or show
+its own message. These tests need no terminal input.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

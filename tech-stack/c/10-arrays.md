@@ -62,6 +62,21 @@ int main(void)
 `main`. Dividing by the size of one element gives the count, `3`.
 `size_t` is the unsigned integer type used for sizes.
 
+**Can we pass an empty list?** For this function, yes.
+`total(NULL, 0)` returns zero because the loop never touches
+`cups`. Document that choice. For a positive `count`, the caller
+must supply at least that many readable **elements** and each
+running sum must fit in an `int`. Other APIs may require a valid
+pointer even when the count is zero.
+
+**Can the declaration express a minimum?** <sup>C99</sup>
+`int week_total(const int cups[static 7]);` requires access to
+at least seven elements on every call. An array of ten is fine.
+A null pointer or an array of six violates the contract. The
+compiler can rely on that promise without checking it at runtime.
+In C89, document the minimum beside the prototype. Writing
+`cups[7]` alone still gives a pointer parameter.
+
 <details>
 <summary><strong>Under the hood</strong> · Why calculate the count in <code>main</code>?</summary>
 

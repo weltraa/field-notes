@@ -142,6 +142,14 @@ equals or exceeds the capacity, the full string did not fit.
 C89's `sprintf` has no size argument. Use it only when we can
 prove the entire output fits before the call.
 
+**What if the caller needs the exact size?** <sup>C99</sup>
+`snprintf(NULL, 0, "%s-%d", "tea", 12)` returns `6` without
+writing anything. Allow seven bytes for the complete string.
+For variable input, check for a negative result and ensure the
+count plus one fits in `size_t` before allocating. Check the
+second call too. A size query costs a second formatting pass, so
+use a single call when a small fixed buffer already covers the input.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---

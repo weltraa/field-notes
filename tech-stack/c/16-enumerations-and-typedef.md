@@ -45,6 +45,12 @@ int main(void)
 An enumerator can also supply a constant array bound. For example,
 `enum { DAYS = 7 };` lets us declare `int sales[DAYS];`.
 
+**What if another program reads our tickets?** An old ticket
+uses `6` for collected. Inserting `CANCELLED` after `READY`
+would give that same code to cancelled tickets. Give published
+codes explicit values such as `COLLECTED = 6` and `CANCELLED = 7`.
+Specify how to store those numbers and how to handle unknown ones.
+
 <details>
 <summary><strong>Under the hood</strong> · Does every enumeration take as much space as an <code>int</code>?</summary>
 

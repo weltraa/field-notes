@@ -74,6 +74,17 @@ full definition, C supplies a zero-initialized one at its end.
 Including the header in several source files could give us multiple
 definitions of the same external object.
 
+**How can two libraries avoid a name clash?** Keep helpers `static`
+and give related public functions a short prefix, as in
+[`bin_create` and `bin_destroy`](./22-header-files-and-modular-programming.md#an-opaque-handle-c89).
+For portable external names, make the difference visible early.
+
+- <sup>C89</sup> An implementation may use just the first
+  six characters and ignore case. `basket_add` and `basket_get`
+  can both look like `basket`.
+- <sup>C99</sup> At least 31 initial characters of ordinary
+  external identifiers are significant, and case matters.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Storage duration <sup>C89</sup>
