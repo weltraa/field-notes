@@ -111,6 +111,26 @@ The two uses of `=` in the first example serve different purposes.
   `sold = 3;` is an assignment even though it's the first time we
   give `sold` a value.
 
+### `const` objects and named constants
+
+The `const` keyword is a **type qualifier**. We can initialize an
+object of type `const int` when we define it, but we can't assign
+to it afterward.
+
+**Naming constants**
+
+| Form | Purpose |
+|---|---|
+| `const int price = 250;` | Define a read-only object of type `const int`. |
+| `enum { CAPACITY = 10 };` | Define a named integer constant. |
+| `#define CAPACITY 10` | Define a macro that expands to `10` during preprocessing. |
+
+> [!NOTE]
+> In `const int price = 250;`, `250` is an **integer constant** and
+> `price` names a **read-only object**. A local `const` object can get
+> its value at runtime. An `enum` constant like `CAPACITY` names an
+> integer value fixed at compile time.
+
 ### Lifetimes
 
 | Question | Concept |
@@ -291,15 +311,7 @@ C initializes `count` to `0` **once**. The first call leaves it at
 ---
 
 <!-- TODO:
-  - Explain constants (not literals):
-    ### Naming a constant <sup>C89</sup>
-
-    | Form | When to use it |
-    |---|---|
-    | `const int price = 250;` | Give an object a type and prevent assignments through this name. |
-    | `enum { CAPACITY = 10 };` | Name an integer constant usable in a `case` label or fixed array bound. |
-    | `#define CAPACITY 10` | Supply tokens for the [preprocessor](./21-preprocessor-and-macros.md), including `#if` tests. |
-
+  - Pointers and casts involving `const`:
     For an object defined with `const`, attempting to modify it through
     a cast has undefined behavior. A pointer to `const` can also provide
     a read-only view of an object that other code may change.
@@ -311,17 +323,4 @@ C initializes `count` to `0` **once**. The first call leaves it at
     value but can't assign to it through `status`. The implementation
     must respect volatile accesses even if the same read appears twice.
     `volatile` alone doesn't make an update atomic.
-
-  - Relocate?
-    <details>
-    <summary><strong>Under the hood</strong> · Why can't we use <code>price</code> in a <code>case</code> label?</summary>
-
-    A case label needs an **integer constant expression**. An `enum`
-    constant qualifies. Reading an object like `price` does not, even
-    if the compiler knows its value. The same distinction applies to
-    `int cups[price];` inside a function. C89 needs a constant bound
-    here. A [variable length array](./10-arrays.md) <sup>C99</sup>
-    can use the local `price` as its bound when the value is positive.
-
-    </details>
 -->
