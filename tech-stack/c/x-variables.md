@@ -222,6 +222,35 @@ C initializes `count` to `0` **once**. The first call leaves it at
 
 ---
 
+<!-- PRIORITY:
+  - `extern` keyword 
+    To share a counter, put `extern int orders;` in a
+    [header](./22-header-files-and-modular-programming.md) and exactly
+    one definition, such as `int orders = 0;`, in a source file.
+    A visible earlier declaration can give an `extern` declaration
+    internal linkage.
+
+  - Identifier details:
+    - <sup>C89</sup> An implementation may use just the first
+      six characters and ignore case. `basket_add` and `basket_get`
+      can both look like `basket`.
+    - <sup>C99</sup> At least 31 initial characters of ordinary
+      external identifiers are significant, and case matters.
+
+  - Pending #1
+    **Why avoid `int orders;` in the header?** At file scope, that
+    line is a *tentative definition*. If the translation unit has no
+    full definition, C supplies a zero-initialized one at its end.
+    Including the header in several source files could give us multiple
+    definitions of the same external object.
+
+  - Pending #2
+    **How can two libraries avoid a name clash?** Keep helpers `static`
+    and give related public functions a short prefix, as in
+    [`bin_create` and `bin_destroy`](./22-header-files-and-modular-programming.md#an-opaque-handle-c89).
+    For portable external names, make the difference visible early.
+-->
+
 <!-- TODO:
   - Explain lifetimes:
     **Does a variable start at zero?** An ordinary local variable like
