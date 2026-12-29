@@ -11,14 +11,36 @@
 
 ## Variables
 
-A *variable* names a **region of memory** to **store a value**.
+A *variable* names a **region of memory** to **store a value**. A variable's 
+name is an *identifier*. 
 
-<!-- TODO: missing regex for C89/C99 identifiers -->
-
-<!-- TODO: missing keywords for C89/C99 -->
-
+```text
+^[A-Za-z_][A-Za-z0-9_]*$
+```
+<!-- TODO: 
+  - Fourth bullet needs further explanation!
+-->
+- Start with a letter or an underscore (`_`), then use any combination of 
+  letters, digits and underscores.
 - **Identifiers** are **case-sensitive**.
 - **Leading underscores** have **special reservation rules**.
+- C99 also allows certain other characters through **universal character
+names**, as in `caf\u00E9` for `café`.
+
+We can't use any of these **keywords** as variable names.
+
+| A–D | E–L | R–S | T–W and `_` |
+|---|---|---|---|
+| `auto` | `else` | `register` | `typedef` |
+| `break` | `enum` | `restrict` <sup>C99</sup> | `union` |
+| `case` | `extern` | `return` | `unsigned` |
+| `char` | `float` | `short` | `void` |
+| `const` | `for` | `signed` | `volatile` |
+| `continue` | `goto` | `sizeof` | `while` |
+| `default` | `if` | `static` | `_Bool` <sup>C99</sup> |
+| `do` | `inline` <sup>C99</sup> | `struct` | `_Complex` <sup>C99</sup> |
+| `double` | `int` | `switch` | `_Imaginary` <sup>C99</sup> |
+| | `long` | | |
 
 ### Declarations
 
