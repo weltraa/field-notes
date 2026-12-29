@@ -146,6 +146,14 @@ inner variable. This is called *shadowing*. After the block ends,
 
 #### Linkage
 
+A *translation* unit is the complete piece of source code that the compiler processes as a single unit, after all preprocessing directives have been resolved.
+
+| Linkage | Example | What shares the name? |
+|---|---|---|
+| External | `int orders = 0;` at file scope | Other translation units can declare the same object. |
+| Internal | `static int orders;` at file scope | Only this translation unit can refer to it by that name. |
+| None | `int orders;` inside a block | This declaration introduces its own local object. |
+
 #### Storage duration
 
 | Duration | Example | How long does the object live? |
