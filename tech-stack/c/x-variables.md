@@ -96,7 +96,51 @@ The two uses of `=` in the first example serve different purposes.
 
 ### Lifetimes
 
-TBA
+| Question | Concept |
+|---|---|
+| Where can I use this name? | **Scope** |
+| Can two declarations refer to the same object or function? | **Linkage** |
+| How long does the object exist? | **Storage duration** |
+
+#### Scope
+
+| Scope | Where the name is available |
+|---|---|
+| File | From its declaration to the end of the translation unit, unless hidden. |
+| Block | Within the enclosing block. Parameters of a function definition also have block scope. |
+| Function prototype | Parameter names last only until the end of the function declarator. |
+| Function | A label for `goto` is visible throughout its function, even before the label. |
+
+A local name can hide another name in an enclosing scope. This is
+called *shadowing*. The outer object keeps its value.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int price = 250;
+
+  {
+    int price = 180;
+    printf("%d\n", price);  /* => 180 */
+  }
+
+  printf("%d\n", price);      /* => 250 */
+  return 0;
+}
+```
+
+<!-- TODO: way too esoteric! -->
+A local variable's name becomes visible just after its declarator,
+**before** its initializer. In the example, `int price = price;`
+inside the inner block would try to read the new variable's own
+indeterminate value. Choose different names when you need both.
+Try `gcc -std=c89 -Wshadow -fsyntax-only names.c` to see where
+the inner declaration hides the outer one.
+
+#### Linkage
+
+#### Storage duration
 
 ---
 
