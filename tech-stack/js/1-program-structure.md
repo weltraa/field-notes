@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Program structure
 
 ### Entry point
@@ -22,6 +24,8 @@ Modules use **strict mode** automatically. It turns mistakes such as
 assigning to an undeclared variable into errors. To enable it in a
 classic script, put `"use strict";` before the first statement.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Statements and blocks
 
 A **statement** performs an action or controls which code runs next.
@@ -41,6 +45,8 @@ if (quantity > 0) {
 Here, `price * quantity` is an expression, `const total = ...` is a
 declaration and `if` is a statement. The braces group the declaration
 and the call into a **block**. We can use `total` only inside it.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Reading the grammar
 
@@ -91,6 +97,8 @@ We use `let` and `const` in lexical declarations. A `var` declaration
 appears under `VariableStatement` in the grammar. All three introduce
 [variables](./4-variables.md).
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Comments
 
 ```javascript
@@ -102,6 +110,8 @@ appears under `VariableStatement` in the grammar. All three introduce
 
 Block comments cannot nest. Line breaks still matter when the parser
 ignores a comment, including line breaks inside `/* ... */`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Automatic semicolon insertion
 
@@ -120,6 +130,8 @@ label(); // undefined
 JavaScript reads the first line as `return;`. To return a long
 expression, open a parenthesis on the same line as `return` and
 close it after the expression.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Asynchronous code
 
 When an operation finishes later, we can give it a *callback* to run
@@ -22,6 +24,8 @@ console.log("End");
    *microtask* once the current code finishes.
 3. The event loop can now run the timer callback. A delay of `0`
    schedules it for a later turn.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Promises
 
@@ -72,6 +76,8 @@ getStock("tea")
 - `finally()` runs in either case. It preserves the outcome unless
   the callback throws or returns a promise that rejects.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### `async` and `await`
 
 Calling an `async` function **always returns a promise**. When the
@@ -99,6 +105,8 @@ console.log(await report("milk")); // "Unknown item"
 
 Here `catch` returns a message, so both calls fulfill. An uncaught
 error would reject the promise.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### One at a time or together?
 
@@ -130,6 +138,8 @@ Settling the group early leaves the other operations running.
 returned by an `async` callback. Use one of the two approaches above.
 If the **items themselves arrive over time**, use `for await...of`
 as in [reading lines](./12-input-and-output.md#reading-lines).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

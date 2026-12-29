@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Data types
 
 JavaScript has **seven primitive types** and **one non-primitive type**.
@@ -38,6 +40,8 @@ A property can also hold `undefined` explicitly. To check whether
 the key exists, use `in` or `Object.hasOwn(user, "nickname")` for
 own properties only.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### The `boolean` type
 
 A *boolean* has two possible values, `true` and `false`. Comparisons
@@ -53,6 +57,8 @@ Boolean("false"); // true
 See [truthiness](./3-expressions.md#truthiness-and-short-circuiting)
 for the values that count as false. JavaScript leaves the physical
 storage of booleans, `null` and `undefined` to the engine.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### The `number` type
 
@@ -158,6 +164,8 @@ Many decimal fractions need rounding in binary. When comparing
 measurements, choose a tolerance that makes sense for their scale
 and precision.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### The `bigint` type
 
 Use `bigint` for **exact integers** that can exceed the safe range
@@ -196,6 +204,8 @@ by the time `BigInt()` receives it.
 Division discards the fractional part. Dividing by `0n` throws a
 `RangeError`. Mixing numeric types in arithmetic, as in `1n + 1`,
 throws a `TypeError`. Convert both operands to the same type first.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### The `string` type
 
@@ -331,6 +341,8 @@ as its code point. JavaScript also allows **unpaired surrogates**.
 For instance, `"\uD83D".codePointAt(0)` returns `0xD83D`, even though
 the string is ill-formed UTF-16.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### The `symbol` type
 
 A *symbol* is a **unique, immutable value**. In JavaScript, the key of
@@ -453,6 +465,8 @@ we first convert it to text with `String()`.
 | `"Key: " + String(catalogId)` | `"Key: Symbol(id)"` |
 | `Number(catalogId)` | `TypeError` |
 | `catalogId < Symbol("id")` | `TypeError` |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
@@ -591,6 +605,8 @@ times.length;     // 2
 
 JavaScript converts the numeric key `1` to the string `"1"`. Both
 expressions access the same property. The key `"01"` is distinct.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

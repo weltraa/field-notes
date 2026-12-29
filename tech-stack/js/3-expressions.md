@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Expressions and operators
 
 An *expression* produces a value. In `2 + 3`, the `+` is the **operator**,
@@ -35,6 +37,8 @@ Truncation moves toward zero. A nonzero remainder has the sign of the
 dividend. With two `bigint` values, division already truncates (`7n / 2n`
 gives `3n`).
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Assignment and updates
 
 An **assignment** stores a value and produces that value as its result.
@@ -56,6 +60,8 @@ The other arithmetic assignments are `-=`, `*=`, `/=`, `%=` and `**=`.
 A compound assignment evaluates its target **once**. In
 `items[i++] += 2`, we advance `i` only once.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Comparison and equality
 
 | Test | Expression | Result |
@@ -76,6 +82,8 @@ Use **strict equality** (`===`) when the types matter. Loose equality
 **Is a number between two bounds?** Write `0 < n && n < 10`. In
 `0 < n < 10`, the first comparison produces a boolean. The second
 compares either `0` or `1` with `10`, so even `0 < 20 < 10` gives `true`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Truthiness and short-circuiting
 
@@ -108,6 +116,8 @@ Logical assignments follow the same rule. `a &&= b`, `a ||= b` and
 `a ??= b` write to `a` only when the corresponding operator evaluates
 `b`. Use parentheses when mixing `??` with `&&` or `||`.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Optional chaining
 
 If the value before `?.` is `null` or `undefined`, the chain stops
@@ -123,6 +133,8 @@ user.notify?.();                 // undefined
 
 Each `?.` checks the value immediately before it. An optional call
 still throws a `TypeError` if the value exists and cannot be called.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Other operators
 
@@ -148,6 +160,8 @@ they use 32-bit integers. For example, `5 & 3` gives `1` because
 | Shift right and fill with zeros | `-1 >>> 1` | `2147483647` |
 
 All except `~` have assignment forms such as `&=` and `<<=`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Precedence and associativity
 
@@ -185,6 +199,8 @@ the last two results before adding the first.
 
 For a negative base, write `(-2) ** 2` (`4`). To negate the result,
 write `-(2 ** 2)` (`-4`). Writing `-2 ** 2` is a syntax error.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Control flow
 
 **Control flow** is the order in which
@@ -38,6 +40,8 @@ if (number < 0) {
 }
 ```
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### `switch` keyword
 
 A `switch` evaluates its expression **once**. We start at the first
@@ -72,6 +76,8 @@ switch (key) {
     console.log("Ignore");
 }
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Iteration statements
 
@@ -172,6 +178,8 @@ for (const value of [3, 4]) {
 - `for...in` visits enumerable string keys, including inherited ones.
 - `for...of` takes values from an *iterable*, such as an array or a string.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### `break` keyword
 
 An unlabelled `break` **exits the nearest enclosing loop or `switch`**.
@@ -189,6 +197,8 @@ for (const n of [1, 2, 3]) {
   console.log(n); // 1
 }
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### `continue` keyword
 
@@ -209,6 +219,8 @@ for (const n of [1, 2, 3]) {
   console.log(n); // 1, 3
 }
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Nested loops and labels
 
@@ -235,6 +247,8 @@ outer: for (const [row, cells] of grid.entries()) {
 
 Keep the label on the same line as `break` or `continue`.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### `return` keyword
 
 A `return` statement **ends the current function** and sends a value
@@ -258,6 +272,8 @@ function firstEven(numbers) {
 console.log(firstEven([1, 2, 4])); // 2
 console.log(firstEven([1, 3, 5])); // undefined
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Errors
 
 An *exception* interrupts the current operation. JavaScript looks for
@@ -18,6 +20,8 @@ An error object has a `name` and a `message`. Most engines also provide
 a `stack` showing the calls that led to the error. Start with the
 message and the first relevant line in your code.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Throwing an error
 
 Use `throw` when the function cannot produce a valid result. Creating
@@ -34,6 +38,8 @@ function pricePerItem(total, quantity) {
 
 pricePerItem(12, 3); // 4
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Handling an error
 
@@ -58,6 +64,8 @@ try {
   `finally` can replace the original result or error.
 
 We can use `try` with `catch`, `finally` or both.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Pitfalls
 
@@ -86,6 +94,8 @@ need to distinguish the two cases, let the error reach them.
 **Why did `catch` miss a rejected promise?** A rejection can arrive
 after the `try` block has finished. Use `await` inside `try` or attach
 a [promise handler](./10-asynchronous-code.md#chaining).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

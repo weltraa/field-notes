@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Collections
 
 | What do we need? | Collection | Size |
@@ -123,6 +125,8 @@ slots[1];     // undefined
 starts with three holes. To fill each position as we create the array,
 use `Array.from({ length: 3 }, (_, i) => i + 1)` to get `[1, 2, 3]`.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Maps and sets
 
 A **map** associates each key with one value. A **set** keeps one
@@ -157,6 +161,8 @@ Use a **`WeakMap`** or **`WeakSet`** to track objects without keeping
 them alive solely because they appear as keys or members. Neither
 collection exposes its size or lets us list its entries.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Iterators and generators
 
 An *iterable* supplies an **iterator** through
@@ -183,6 +189,8 @@ timer.next();      // { value: undefined, done: true }
 
 Once we exhaust a generator, we call the function again to start a
 new sequence.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

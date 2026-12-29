@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Variables
 
 A *binding* associates a name with a value. A variable can hold
@@ -49,6 +51,8 @@ Item               ::= Identifier | Initialized
 Initialized        ::= (Identifier | Pattern) "=" Expression
 ```
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Identifiers
 
 An *identifier* is a name. JavaScript is **case-sensitive**, so
@@ -62,6 +66,8 @@ variable names in *camelCase*.
 
 `café`, `_size` and `price2` are valid names. `2price` starts with a
 digit, `unit-price` reads as subtraction and `class` is a reserved word.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Scope and lifetime
 
@@ -129,6 +135,8 @@ const price = 5;
 }
 ```
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Destructuring
 
 A *pattern* picks values from an iterable by position or from an
@@ -159,6 +167,8 @@ let left = 1, right = 2;
 ({ left } = { left: 9 });     // left is 9
 ```
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Pitfalls
 
 - **Can we change a constant?** With `const cart = [];`, `cart.push(5)`
@@ -168,6 +178,8 @@ let left = 1, right = 2;
 - **What if we skip the declaration?** In strict mode, assigning to an
   unknown name throws a `ReferenceError`. In a non-strict script it
   can accidentally create a global property.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

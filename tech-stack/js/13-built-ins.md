@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Common built-ins
 
 ### Working with objects
@@ -25,6 +27,8 @@ To go from pairs back to an object, use `Object.fromEntries(pairs)`.
 This also works with a [map](./7-collections.md#maps-and-sets) whose
 keys are strings or symbols.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### JSON
 
 **JSON** is a text format for exchanging data. A JSON value can be
@@ -46,6 +50,8 @@ JSON.stringify({ x: undefined }); // '{}'
 - `JSON.stringify()` throws a `TypeError` for circular references or
   `bigint` values by default. To preserve a large integer exactly,
   send it as a decimal string and read it back with `BigInt()`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Text and regular expressions
 
@@ -82,6 +88,8 @@ code.test("ab1234"); // false
 For independent yes-or-no tests, leave off `g`. With it, `test()`
 remembers the next starting position in `lastIndex`.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Rounding and bounds
 
 | What do we need? | Expression | Result |
@@ -93,6 +101,8 @@ remembers the next starting position in `lastIndex`.
 | Distance from zero | `Math.abs(-7)` | `7` |
 | Smallest and largest | `Math.min(3, 7)`, `Math.max(3, 7)` | `3`, `7` |
 | Keep `x` between `0` and `100` | `Math.min(100, Math.max(0, x))` | `100` for `x = 120` |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Dates and times
 
@@ -114,6 +124,8 @@ start.getUTCDate();    // 1
 methods when the result should be independent of the computer's
 local time zone. Use `Number.isNaN(date.getTime())` to detect an
 invalid date.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

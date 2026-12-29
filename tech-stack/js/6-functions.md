@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Functions
 
 A *function* is a **value we can call**. Writing `area` gives us the
@@ -27,6 +29,8 @@ We can call `area` earlier in the same scope because JavaScript
 initializes the function before running the statements. This is
 called *hoisting*.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Function expressions and arrows
 
 We can also create a function in an expression. If we store it in
@@ -47,6 +51,8 @@ With a block body, as in `n => { return n * 3; }`, we write `return`
 ourselves. The parentheses in `({ x, y })` make the braces part of
 an object literal.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Default, rest and spread
 
 | Syntax | What happens? |
@@ -65,6 +71,8 @@ const guests = ["Ana", "Leo"];
 greet("Hello", ...guests); // "Hello Ana and Leo"
 greet(undefined, "Ana");   // "Hi Ana"
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Passing arguments by value
 
@@ -88,6 +96,8 @@ extra;                 // 2
 Reassigning `bonus` or `scores` affects only the local parameter.
 Writing to `scores[0]` changes the array that `points` still refers to.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Callbacks
 
 A *callback* is a function we pass to another function to call.
@@ -105,6 +115,8 @@ numbers.filter(isEven); // [2, 4]
 
 We pass `isEven` itself. Writing `isEven(2)` would pass the result
 `true`. A callback can run immediately, as it does here, or later.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Closures
 
@@ -128,6 +140,8 @@ downloads(); // 1
 
 Each call to `makeCounter()` creates a separate `count`. Calling
 `visits()` again updates the same variable as before.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Methods and `this`
 
@@ -160,6 +174,8 @@ cartTotal(3);                // 15
   `undefined`.
 - An arrow uses `this` from the surrounding scope. Use method syntax
   when we want `this` to refer to the object making the call.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

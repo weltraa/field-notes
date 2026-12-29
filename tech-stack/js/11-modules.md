@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Modules
 
 A *module* keeps its own variables and exposes selected names with
@@ -39,6 +41,8 @@ ready when `main.mjs` reads it.
 `shop.mjs` updates the counter, `main.mjs` sees the new value. An
 importer cannot reassign the imported name.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Import and export forms
 
 A module can have many named exports and at most one default export.
@@ -57,6 +61,8 @@ With the namespace form, use `shop.orders` and `shop.default(250, 3)`.
 Importing the same module again in the same environment normally
 reuses the existing instance and its state.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Loading on demand
 
 A static `import` declaration belongs at the top level of a module.
@@ -73,6 +79,8 @@ async function quote(price, quantity) {
 console.log(await quote(250, 2)); // 500
 ```
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Finding a module
 
 - A relative path such as `"./shop.mjs"` starts at the importing
@@ -86,6 +94,8 @@ console.log(await quote(250, 2)); // 500
 If a static import points to a missing file or names a missing export,
 the importing module cannot start. Check the path, spelling and braces
 around named imports.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

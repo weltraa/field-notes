@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Input and output
 
 The environment running JavaScript supplies its input and output
@@ -51,6 +53,8 @@ printf ''         | node count.mjs  # 0
 
 The emoji counts once. The newline also counts once when present.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Reading lines
 
 When each line is a separate record, `node:readline` assembles the
@@ -85,6 +89,8 @@ The last line arrives at EOF even without a trailing newline.
 For a callback that handles each line as it arrives, we can also use
 `lines.on("line", callback)` in place of the loop.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Writing output
 
 Use `console.log()` for complete lines. With `write()`, we supply
@@ -99,6 +105,8 @@ process.stdout.write(`${price.toFixed(2)}\n`); // $2.50
 **What if we write faster than the output can handle?** When
 `write()` returns `false`, the stream has accepted that chunk.
 Wait for its `"drain"` event before writing more.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 

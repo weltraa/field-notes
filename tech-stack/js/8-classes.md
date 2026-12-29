@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 ## Classes
 
 A *class* defines how to create objects that share the same methods.
@@ -44,6 +46,8 @@ that object as [`this`](./6-functions.md#methods-and-this). Calling
 has block scope. Using `Timer` before its declaration runs gives us
 a [`ReferenceError`](./4-variables.md#hoisting-and-the-temporal-dead-zone).
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### Fields and methods
 
 | Member | Where do we use it? | What does it do? |
@@ -68,6 +72,8 @@ Object.getPrototypeOf(game) === Timer.prototype; // true
 
 The `#` is part of the private name. Writing `game.#seconds` outside
 the class is a `SyntaxError`. Use `game.read()` to get the time.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Inheritance
 
@@ -99,6 +105,8 @@ tea instanceof Timer;      // true
   default one forwards the arguments to the base class.
 - `super.read()` calls the base method with `tea` as `this`. That method
   can read `#seconds` because we defined it inside `Timer`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
