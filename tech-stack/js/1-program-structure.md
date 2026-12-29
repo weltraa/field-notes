@@ -2,12 +2,6 @@
 
 ## Program structure
 
-> **ES6+** means [ES6 (2015)](https://262.ecma-international.org/6.0/) and
-> [later editions](https://262.ecma-international.org/13.0/#sec-intro).
-> Superscripts show when a feature entered the standard. For example,
-> `const` <sup>ES6</sup> dates to 2015. We mark features where we explain them
-> and omit repeated labels in later examples.
-
 ### Entry point
 
 The host, such as a browser or Node.js, loads the source. The engine
@@ -29,19 +23,6 @@ its body. See [Modules](./11-modules.md) for a two-file example.
 Modules use **strict mode** automatically. It turns mistakes such as
 assigning to an undeclared variable into errors. To enable it in a
 classic script, put `"use strict";` before the first statement.
-
-<details>
-<summary><strong>Under the hood</strong> · Who compiles our JavaScript?</summary>
-
-When we run `node hello.mjs`, Node's JavaScript engine, V8, handles
-compilation for us. It can translate a function into *bytecode*, a
-set of instructions its interpreter can execute.
-
-If we call the function often, V8 can use what it has learned about
-the inputs to generate faster machine code. Other engines can take
-different routes to the same result. See [how V8 runs code](https://v8.dev/blog/maglev).
-
-</details>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
