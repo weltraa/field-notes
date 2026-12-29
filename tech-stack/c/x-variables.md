@@ -2,8 +2,11 @@
 
 ## Variables
 
-A *variable* names a **region of memory** to **store a value**. A variable's 
-name is an *identifier*. 
+A *variable* names a **region of memory** to **store a value**.
+
+### Identifiers and keywords
+
+A variable's name is an *identifier*.
 
 ```text
 ^[A-Za-z_][A-Za-z0-9_]*$
@@ -18,7 +21,7 @@ name is an *identifier*.
 - C99 also allows certain other characters through **universal character
 names**, as in `caf\u00E9` for `café`.
 
-We can't use any of these **keywords** as variable names.
+**Keywords**
 
 | A–D | E–L | R–S | T–W and `_` |
 |---|---|---|---|
@@ -33,7 +36,7 @@ We can't use any of these **keywords** as variable names.
 | `double` | `int` | `switch` | `_Imaginary` <sup>C99</sup> |
 | | `long` | | |
 
-### Declarations
+### Declarations and definitions
 
 A *declaration* tells the compiler a variable's **name** and **type**.
 A *definition* is a declaration that also **reserves storage** for
@@ -90,6 +93,10 @@ The two uses of `=` in the first example serve different purposes.
 - **Assignment** stores a value in an existing variable. The statement
   `sold = 3;` is an assignment even though it's the first time we
   give `sold` a value.
+
+### Lifetimes
+
+TBA
 
 ---
 
