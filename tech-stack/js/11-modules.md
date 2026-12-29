@@ -2,7 +2,7 @@
 
 ## Modules
 
-A *module* keeps its own variables and exposes selected names with
+A *module* <sup>ES6</sup> keeps its own variables and exposes selected names with
 `export`. Another module uses `import` to access them.
 
 ### A two-file program
@@ -37,7 +37,7 @@ Run `node main.mjs`. JavaScript loads and links the modules before
 running their bodies. Here `shop.mjs` runs first, so the counter is
 ready when `main.mjs` reads it.
 
-**Why did `orders` change?** An import is a *live binding*. When
+**Why did `orders` change?** An import is a *live binding* <sup>ES6</sup>. When
 `shop.mjs` updates the counter, `main.mjs` sees the new value. An
 importer cannot reassign the imported name.
 
@@ -46,7 +46,7 @@ importer cannot reassign the imported name.
 ### Import and export forms
 
 A module can have many named exports and at most one default export.
-Each row below is a separate way to use `shop.mjs`.
+Each row shows a static import or export <sup>ES6</sup> using `shop.mjs`.
 
 | What do we need? | Syntax |
 |---|---|
@@ -66,9 +66,12 @@ reuses the existing instance and its state.
 ### Loading on demand
 
 A static `import` declaration belongs at the top level of a module.
-The `import()` expression can run inside a function or condition.
+Dynamic `import()` <sup>ES2020</sup> can run inside a function or condition.
 It returns a [promise](./10-asynchronous-code.md#promises) for the
 module's exports.
+
+Inside `quote`, `async` and `await` <sup>ES2017</sup> let us wait for the
+module. The final call uses top-level `await` <sup>ES2022</sup>.
 
 ```javascript
 async function quote(price, quantity) {

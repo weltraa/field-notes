@@ -22,6 +22,9 @@ process each chunk as it arrives.
 
 Save this program as `count.mjs`.
 
+The example uses `let`, arrow functions, `for...of` and a template
+literal <sup>ES6</sup>. Node.js supplies the streams and their events.
+
 ```javascript
 process.stdin.setEncoding("utf8");
 let count = 0;
@@ -75,9 +78,13 @@ for await (const line of lines) {
 }
 ```
 
-`for await...of` waits for each complete line. We get the text without
-its line ending. Setting `crlfDelay` to `Infinity` treats `\r\n` as one
-line ending even if the two characters arrive separately.
+The `import` declaration <sup>ES6</sup> loads Node's `readline` module.
+The `for await...of` loop <sup>ES2018</sup> waits for each complete line.
+Here the loop also relies on top-level `await` <sup>ES2022</sup>.
+
+We get the text without its line ending. Setting `crlfDelay` to
+`Infinity` treats `\r\n` as one line ending even if the two characters
+arrive separately.
 
 ```shell
 printf 'tea\r\ncoffee' | node lines.mjs
@@ -94,7 +101,7 @@ For a callback that handles each line as it arrives, we can also use
 ### Writing output
 
 Use `console.log()` for complete lines. With `write()`, we supply
-the line break ourselves.
+the line break ourselves, here inside a template literal <sup>ES6</sup>.
 
 ```javascript
 const price = 2.5;

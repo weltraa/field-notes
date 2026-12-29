@@ -20,8 +20,8 @@ supplies `1` as its first value. Writing `count = 2;` later is a
 
 | Keyword | Scope inside a function | Initializer required? | Can we reassign it? | Read before the declaration |
 |---|---|---|---|---|
-| `const` | Block | Yes | No | `ReferenceError` |
-| `let` | Block | No | Yes | `ReferenceError` |
+| `const` <sup>ES6</sup> | Block | Yes | No | `ReferenceError` |
+| `let` <sup>ES6</sup> | Block | No | Yes | `ReferenceError` |
 | `var` | Function | No | Yes | `undefined` for a new variable |
 
 Use `const` when the binding stays the same and `let` when we need
@@ -59,6 +59,9 @@ An *identifier* is a name. JavaScript is **case-sensitive**, so
 `itemCount` and `ItemCount` are different names. We usually write
 variable names in *camelCase*.
 
+Since ES6, the rules for valid names have used the Unicode
+properties `ID_Start` and `ID_Continue`.
+
 | Position | ASCII | Other Unicode characters |
 |---|---|---|
 | First | `A–Z`, `a–z`, `_`, `$` | Letters and other `ID_Start` characters |
@@ -89,12 +92,12 @@ console.log(timeUnit);   // "seconds"
 | Where do we declare the variable? | Who can use the name? |
 |---|---|
 | Top level of a classic browser script | Scripts sharing the same global scope |
-| Top level of a module | Code in that module, with exports available to importers |
+| Top level of a module <sup>ES6</sup> | Code in that module, with exports available to importers |
 | Inside a function | That function and functions nested inside it |
-| Inside a block, with `let` or `const` | That block and any code nested inside it |
+| Inside a block, with `let` or `const` <sup>ES6</sup> | That block and any code nested inside it |
 
 In a classic script, a new global `var` also creates a property on
-`globalThis`. Top-level `let` and `const` keep their names separate
+`globalThis` <sup>ES2020</sup>. Top-level `let` and `const` keep their names separate
 from the properties of the global object.
 
 Each call creates fresh local variables. A returned function can keep
@@ -124,7 +127,7 @@ The `if` block leaves `count` in the function scope. Repeating
 
 A `let` or `const` binding also belongs to its scope from the start.
 Until initialization, reading or writing it throws a `ReferenceError`.
-We call this interval the **temporal dead zone**.
+We call this interval the **temporal dead zone** <sup>ES6</sup>.
 
 ```javascript
 const price = 5;
@@ -139,8 +142,9 @@ const price = 5;
 
 ### Destructuring
 
-A *pattern* picks values from an iterable by position or from an
-object by key. We can rename a property as we read it.
+A *destructuring pattern* <sup>ES6</sup> picks values from an iterable by
+position or from an object by key. We can rename a property as
+we read it, set a default or collect remaining elements with `...`.
 
 ```javascript
 const [first, , third, ...rest] = [10, 20, 30, 40, 50];

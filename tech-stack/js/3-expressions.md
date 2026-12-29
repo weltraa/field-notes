@@ -15,7 +15,7 @@ For expressions with several operators, see the
 | Addition and subtraction | `7 + 2`, `7 - 2` | `9`, `5` |
 | Multiplication and division | `7 * 2`, `7 / 2` | `14`, `3.5` |
 | Remainder | `7 % 2` | `1` |
-| Exponentiation | `7 ** 2` | `49` |
+| Exponentiation <sup>ES2016</sup> | `7 ** 2` | `49` |
 | Convert to a number | `+"7"` | `7` |
 | Negate a value | `-(-7)` | `7` |
 
@@ -24,7 +24,7 @@ For example, `"7" + 2` gives `"72"`.
 
 **How many pairs can we make from seven items?** Both `7` and `3.5`
 have the type `number`. To count whole pairs, we can drop the fractional
-part of the quotient with `Math.trunc()`.
+part of the quotient with `Math.trunc()` <sup>ES6</sup>.
 
 ```javascript
 Math.trunc(7 / 2);  // 3
@@ -34,7 +34,7 @@ Math.trunc(-7 / 2); // -3
 ```
 
 Truncation moves toward zero. A nonzero remainder has the sign of the
-dividend. With two `bigint` values, division already truncates (`7n / 2n`
+dividend. With two `bigint` <sup>ES2020</sup> values, division already truncates (`7n / 2n`
 gives `3n`).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -56,7 +56,8 @@ Each row starts with `let n = 3`.
 The **prefix** form gives us the new value. The **postfix** form
 gives us the old value. Both update the variable.
 
-The other arithmetic assignments are `-=`, `*=`, `/=`, `%=` and `**=`.
+Other arithmetic assignments include `-=`, `*=`, `/=` and `%=`.
+Exponentiation also has an assignment form, `**=` <sup>ES2016</sup>.
 A compound assignment evaluates its target **once**. In
 `items[i++] += 2`, we advance `i` only once.
 
@@ -75,7 +76,7 @@ Use **strict equality** (`===`) when the types matter. Loose equality
 (`==`) can convert values before comparing them. For instance,
 `false == 0` and `"" == 0` both give `true`.
 
-**What about `NaN` and signed zero?** `Object.is()` differs from
+**What about `NaN` and signed zero?** `Object.is()` <sup>ES6</sup> differs from
 `===` in two cases. `Object.is(NaN, NaN)` gives `true` and
 `Object.is(+0, -0)` gives `false`.
 
@@ -88,7 +89,7 @@ compares either `0` or `1` with `10`, so even `0 < 20 < 10` gives `true`.
 ### Truthiness and short-circuiting
 
 A value is **falsy** when it converts to `false` in a condition.
-The falsy primitives are `false`, `0`, `-0`, `0n`, `NaN`, `""`, `null`
+The falsy primitives are `false`, `0`, `-0`, `0n` <sup>ES2020</sup>, `NaN`, `""`, `null`
 and `undefined`. Nonempty strings such as `"false"` and empty arrays
 such as `[]` are **truthy**.
 
@@ -97,7 +98,7 @@ such as `[]` are **truthy**.
 | Logical NOT | `!a` | `true` if `a` is falsy, otherwise `false` |
 | Logical AND | `a && b` | `a` if it is falsy, otherwise `b` |
 | Logical OR | `a \|\| b` | `a` if it is truthy, otherwise `b` |
-| Nullish coalescing | `a ?? b` | `b` if `a` is `null` or `undefined`, otherwise `a` |
+| Nullish coalescing <sup>ES2020</sup> | `a ?? b` | `b` if `a` is `null` or `undefined`, otherwise `a` |
 | Conditional | `test ? a : b` | `a` if the test is truthy, otherwise `b` |
 
 **Short-circuiting** means we skip an expression once we know the
@@ -112,7 +113,7 @@ stock > 0 && 100 / stock;      // false
 stock > 0 ? "Ready" : "Empty"; // "Empty"
 ```
 
-Logical assignments follow the same rule. `a &&= b`, `a ||= b` and
+Logical assignments <sup>ES2021</sup> follow the same rule. `a &&= b`, `a ||= b` and
 `a ??= b` write to `a` only when the corresponding operator evaluates
 `b`. Use parentheses when mixing `??` with `&&` or `||`.
 
@@ -120,8 +121,8 @@ Logical assignments follow the same rule. `a &&= b`, `a ||= b` and
 
 ### Optional chaining
 
-If the value before `?.` is `null` or `undefined`, the chain stops
-and gives us `undefined`. We can then supply a default with `??`.
+If the value before `?.` <sup>ES2020</sup> is `null` or `undefined`, the chain stops
+and gives us `undefined`. We can then supply a default with `??` <sup>ES2020</sup>.
 
 ```javascript
 const user = { name: "Ada" };
@@ -171,11 +172,11 @@ change the grouping to `(2 + 3) * 4`, which gives `20`.
 
 | Higher to lower precedence | Operators |
 |---|---|
-| Access, call and construction | `.`, `[]`, `?.`, `()`, `new C()` |
+| Access, call and construction | `.`, `[]`, `?.` <sup>ES2020</sup>, `()`, `new C()` |
 | Construction without parentheses | `new C` |
 | Postfix updates | `x++`, `x--` |
-| Prefix operators | `++x`, `--x`, `!`, `~`, `+`, `-`, `typeof`, `void`, `delete`, [`await`](./10-asynchronous-code.md) |
-| Exponentiation | `**` |
+| Prefix operators | `++x`, `--x`, `!`, `~`, `+`, `-`, `typeof`, `void`, `delete`, [`await`](./10-asynchronous-code.md) <sup>ES2017</sup> |
+| Exponentiation | `**` <sup>ES2016</sup> |
 | Multiplication, division and remainder | `*`, `/`, `%` |
 | Addition and subtraction | `+`, `-` |
 | Shifts | `<<`, `>>`, `>>>` |
@@ -185,8 +186,8 @@ change the grouping to `(2 + 3) * 4`, which gives `20`.
 | Bitwise exclusive OR | `^` |
 | Bitwise OR | `\|` |
 | Logical AND | `&&` |
-| Logical OR and nullish coalescing | `\|\|`, `??` |
-| Conditional, assignment and yield | `? :`, `=`, `+=` and other assignments, [`yield`](./7-collections.md#iterators-and-generators) |
+| Logical OR and nullish coalescing | `\|\|`, `??` <sup>ES2020</sup> |
+| Conditional, assignment and yield | `? :`, `=`, `+=` and other assignments, [`yield`](./7-collections.md#iterators-and-generators) <sup>ES6</sup> |
 | Comma | `,` |
 
 **Associativity** breaks ties. Subtraction groups from the left,

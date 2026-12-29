@@ -5,6 +5,9 @@
 **Control flow** is the order in which
 [statements](./1-program-structure.md#statements) run.
 
+The examples use block-scoped `let` and `const` <sup>ES6</sup> for counters
+and values that belong to a particular block or iteration.
+
 | What do we want to do? | Statement | JavaScript |
 |---|---|---|
 | Test a condition | [`IfStatement`](#if-else-keywords) | `if`, `else` |
@@ -153,7 +156,7 @@ for (let i = 0; i < 3; i++) {
 
 ##### `for...in` and `for...of`
 
-Use `for...in` to visit **property names** and `for...of` to visit
+Use `for...in` to visit **property names** and `for...of` <sup>ES6</sup> to visit
 **values**. In the rules below, `Target` receives the next name or
 value. It can be a declaration such as `const key` or an existing
 variable.
@@ -227,6 +230,9 @@ for (const n of [1, 2, 3]) {
 In nested loops, a plain `break` exits only the inner loop. Suppose
 we want to stop searching an entire grid as soon as we find a match.
 A *label* lets us name the outer loop.
+
+The inner and outer loops use `entries()` and destructuring <sup>ES6</sup>
+to read each position together with its value.
 
 ```javascript
 const grid = [[4, 8], [6, 8]];

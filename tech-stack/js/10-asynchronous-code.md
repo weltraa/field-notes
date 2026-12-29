@@ -3,12 +3,16 @@
 ## Asynchronous code
 
 When an operation finishes later, we can give it a *callback* to run
-or use a **promise** to work with its result. While we wait, JavaScript
+or use a **promise** <sup>ES6</sup> to work with its result. While we wait, JavaScript
 can run other code.
 
 ### Which runs first?
 
 A timer with a delay of zero still runs last in this example.
+
+Both callbacks are arrow functions <sup>ES6</sup>. We schedule
+the first with the host's `setTimeout()` and the second with
+`Promise.resolve().then()` <sup>ES6</sup>.
 
 ```javascript
 console.log("Start");
@@ -58,7 +62,8 @@ result later.
 
 #### Chaining
 
-Each call to `then()`, `catch()` or `finally()` returns a **new promise**.
+Each call to `then()` or `catch()` <sup>ES6</sup> returns a **new promise**.
+The same holds for `finally()` <sup>ES2018</sup>.
 If each box of tea costs $3, what is the total value of our stock?
 
 ```javascript
@@ -80,14 +85,15 @@ getStock("tea")
 
 ### `async` and `await`
 
-Calling an `async` function **always returns a promise**. When the
-function reaches `await`, it pauses and the caller can continue.
+Calling an `async` function <sup>ES2017</sup> **always returns a promise**.
+When the function reaches `await` <sup>ES2017</sup>, it pauses and
+the caller can continue.
 Even an already fulfilled promise resumes the function in a later
 microtask. On resuming, `await` gives us the fulfilled value or throws the
 rejection reason.
 
-We can use `await` inside an `async` function or at the top level of
-a [module](./11-modules.md). Run the following examples in a module.
+Run the examples below in a [module](./11-modules.md). They use
+top-level `await` <sup>ES2022</sup> outside the function.
 
 ```javascript
 async function report(item) {
@@ -127,16 +133,16 @@ results in **input order**, even if the coffee lookup finishes first.
 
 | What do we need? | Method | What happens on rejection? |
 |---|---|---|
-| All values | `Promise.all()` | The first rejection rejects the group. |
-| Every outcome | `Promise.allSettled()` | Each result has a `status` and either a `value` or a `reason`. |
-| First success | `Promise.any()` | If all reject, we get an `AggregateError`. |
-| First outcome | `Promise.race()` | If the first outcome is a rejection, the group rejects. |
+| All values | `Promise.all()` <sup>ES6</sup> | The first rejection rejects the group. |
+| Every outcome | `Promise.allSettled()` <sup>ES2020</sup> | Each result has a `status` and either a `value` or a `reason`. |
+| First success | `Promise.any()` <sup>ES2021</sup> | If all reject, we get an `AggregateError` <sup>ES2021</sup>. |
+| First outcome | `Promise.race()` <sup>ES6</sup> | If the first outcome is a rejection, the group rejects. |
 
 Settling the group early leaves the other operations running.
 
 **Why did my loop finish early?** `forEach()` ignores the promises
 returned by an `async` callback. Use one of the two approaches above.
-If the **items themselves arrive over time**, use `for await...of`
+If the **items themselves arrive over time**, use `for await...of` <sup>ES2018</sup>
 as in [reading lines](./12-input-and-output.md#reading-lines).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

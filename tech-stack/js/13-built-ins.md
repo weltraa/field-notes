@@ -4,8 +4,9 @@
 
 ### Working with objects
 
-Use `Object.keys()`, `Object.values()` or `Object.entries()` to list
-an object's own enumerable string keys, their values or both.
+Use `Object.keys()` to list an object's own enumerable string keys.
+Use `Object.values()` and `Object.entries()` <sup>ES2017</sup> for the corresponding
+values and key-value pairs.
 
 ```javascript
 const stock = { tea: 4, coffee: 2 };
@@ -19,11 +20,12 @@ updated.tea; // 3
 stock.tea;   // 4
 ```
 
-Object spread copies the values of enumerable own properties,
-including symbol keys. Later properties replace earlier ones with
-the same key. The copy is **shallow**. Nested objects are still shared.
+Object spread <sup>ES2018</sup> copies the values of enumerable own properties.
+Their keys can be strings or symbols <sup>ES6</sup>. Later properties replace
+earlier ones with the same key. The copy is **shallow**. Nested
+objects are still shared.
 
-To go from pairs back to an object, use `Object.fromEntries(pairs)`.
+To go from pairs back to an object, use `Object.fromEntries(pairs)` <sup>ES2019</sup>.
 This also works with a [map](./7-collections.md#maps-and-sets) whose
 keys are strings or symbols.
 
@@ -48,7 +50,7 @@ JSON.stringify({ x: undefined }); // '{}'
 - `JSON.parse()` throws a [`SyntaxError`](./9-errors.md#pitfalls) for
   malformed input, including a trailing comma.
 - `JSON.stringify()` throws a `TypeError` for circular references or
-  `bigint` values by default. To preserve a large integer exactly,
+  `bigint` <sup>ES2020</sup> values by default. To preserve a large integer exactly,
   send it as a decimal string and read it back with `BigInt()`.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -96,7 +98,7 @@ remembers the next starting position in `lastIndex`.
 |---|---|---|
 | Round down | `Math.floor(-2.7)` | `-3` |
 | Round up | `Math.ceil(-2.7)` | `-2` |
-| Drop the fraction | `Math.trunc(-2.7)` | `-2` |
+| Drop the fraction | `Math.trunc(-2.7)` <sup>ES6</sup> | `-2` |
 | Nearest integer, ties toward positive infinity | `Math.round(-2.5)` | `-2` |
 | Distance from zero | `Math.abs(-7)` | `7` |
 | Smallest and largest | `Math.min(3, 7)`, `Math.max(3, 7)` | `3`, `7` |
@@ -122,7 +124,7 @@ start.getUTCDate();    // 1
 
 `getMonth()` and `getUTCMonth()` count January as `0`. Use the `UTC`
 methods when the result should be independent of the computer's
-local time zone. Use `Number.isNaN(date.getTime())` to detect an
+local time zone. Use `Number.isNaN(date.getTime())` <sup>ES6</sup> to detect an
 invalid date.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

@@ -28,6 +28,8 @@ Use `throw` when the function cannot produce a valid result. Creating
 an error with `new` gives us an object. Throwing it starts the search
 for a handler.
 
+Here `Number.isInteger()` <sup>ES6</sup> checks the quantity before we divide.
+
 ```javascript
 function pricePerItem(total, quantity) {
   if (!Number.isInteger(quantity) || quantity <= 0) {
@@ -92,8 +94,10 @@ Here `null` also represents the valid JSON text `"null"`. If callers
 need to distinguish the two cases, let the error reach them.
 
 **Why did `catch` miss a rejected promise?** A rejection can arrive
-after the `try` block has finished. Use `await` inside `try` or attach
-a [promise handler](./10-asynchronous-code.md#chaining).
+after the `try` block has finished. Use a promise's
+[`catch()` method](./10-asynchronous-code.md#chaining) <sup>ES6</sup>.
+In an async function, we can also put `await` <sup>ES2017</sup>
+inside the `try` block.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

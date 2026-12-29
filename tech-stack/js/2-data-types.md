@@ -9,8 +9,9 @@ JavaScript has **seven primitive types** and **one non-primitive type**.
 | Primitive | [`undefined` and `null`](#the-undefined-and-null-types), [`boolean`](#the-boolean-type), [`number`](#the-number-type), [`bigint`](#the-bigint-type), [`string`](#the-string-type), [`symbol`](#the-symbol-type) |
 | Non-primitive | [`object`](#the-object-type) |
 
-ES6 defined six primitive types. ECMAScript 2020 added `bigint`, which
-lets us represent integers such as `9007199254740993n` exactly.
+Adding `symbol` <sup>ES6</sup> brought the number of primitive types to six.
+The seventh, `bigint` <sup>ES2020</sup>, lets us represent integers such as
+`9007199254740993n` exactly.
 
 A **primitive value** is immutable. Reassigning a variable changes
 which value it holds. An **object** has its own identity, and we can
@@ -36,9 +37,9 @@ user.nickname;        // undefined
 "nickname" in user;   // false
 ```
 
-A property can also hold `undefined` explicitly. To check whether
-the key exists, use `in` or `Object.hasOwn(user, "nickname")` for
-own properties only.
+A property can also hold `undefined` explicitly. Use `in` to check
+whether the key exists or `Object.hasOwn(user, "nickname")` <sup>ES2022</sup>
+to check only the object's own properties.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -72,10 +73,10 @@ format** (binary64) defined in IEEE 754-2008.
 | Maximum finite value | $2^{1024} - 2^{971}$ ($\approx 1.80 \times 10^{308}$) | `Number.MAX_VALUE` |
 | Minimum positive value | $1 / 2^{1074}$ ($\approx 4.94 \times 10^{-324}$) | `Number.MIN_VALUE` |
 | Minimum positive normal | $1 / 2^{1022}$ ($\approx 2.23 \times 10^{-308}$) | — |
-| Smallest safe integer | −9,007,199,254,740,991 ($-2^{53} + 1$) | `Number.MIN_SAFE_INTEGER` |
-| Largest safe integer | 9,007,199,254,740,991 ($2^{53} - 1$) | `Number.MAX_SAFE_INTEGER` |
+| Smallest safe integer | −9,007,199,254,740,991 ($-2^{53} + 1$) | `Number.MIN_SAFE_INTEGER` <sup>ES6</sup> |
+| Largest safe integer | 9,007,199,254,740,991 ($2^{53} - 1$) | `Number.MAX_SAFE_INTEGER` <sup>ES6</sup> |
 | Precision of normal numbers | 53 significant bits | — |
-| Gap from 1 to the next larger number | $1 / 2^{52}$ ($\approx 2.22 \times 10^{-16}$) | `Number.EPSILON` |
+| Gap from 1 to the next larger number | $1 / 2^{52}$ ($\approx 2.22 \times 10^{-16}$) | `Number.EPSILON` <sup>ES6</sup> |
 | Signed zeros | `+0`, `-0` | — |
 | Positive infinity | `Infinity` | `Number.POSITIVE_INFINITY` |
 | Negative infinity | `-Infinity` | `Number.NEGATIVE_INFINITY` |
@@ -98,6 +99,9 @@ format** (binary64) defined in IEEE 754-2008.
   no defined numeric result, as in `0 / 0`.
 
 #### Literals
+
+Binary (`0b`) and octal (`0o`) prefixes <sup>ES6</sup> specify the base.
+Numeric separators (`_`) <sup>ES2021</sup> make long numbers easier to read.
 
 ```javascript
 42;          // Decimal
@@ -122,7 +126,8 @@ Infinity;    // Global identifier for positive infinity (+∞)
 
 Integers and fractions such as `3` and `3.5` both have type `number`.
 See [arithmetic](./3-expressions.md#arithmetic) for division and
-truncation.
+truncation. The safe integer test below uses the exponentiation
+operator (`**`) <sup>ES2016</sup> to calculate its argument.
 
 | What do we need? | Expression | Result |
 |---|---|---|
@@ -130,15 +135,16 @@ truncation.
 | Reject trailing text | `Number("12px")` | `NaN` |
 | Read a leading integer in base 10 | `parseInt("12px", 10)` | `12` |
 | Read a leading decimal number | `parseFloat("12.5kg")` | `12.5` |
-| Test for a finite number | `Number.isFinite("12")` | `false` |
-| Test for an integer | `Number.isInteger(3.0)` | `true` |
-| Test for a safe integer | `Number.isSafeInteger(2 ** 53)` | `false` |
+| Test for a finite number <sup>ES6</sup> | `Number.isFinite("12")` | `false` |
+| Test for an integer <sup>ES6</sup> | `Number.isInteger(3.0)` | `true` |
+| Test for a safe integer <sup>ES6</sup> | `Number.isSafeInteger(2 ** 53)` | `false` |
 | Keep two decimal places | `(2.5).toFixed(2)` | `"2.50"` |
 | Keep three significant digits | `(12.34).toPrecision(3)` | `"12.3"` |
 | Write in base 16 | `(255).toString(16)` | `"ff"` |
 
 The last three methods return **strings**. Format the result when
-we display it, after the calculation.
+we display it, after the calculation. The template literal <sup>ES6</sup> below
+inserts the formatted price into the output.
 
 ```javascript
 const total = 3 * 2.5;
@@ -149,7 +155,8 @@ console.log(`Total: $${total.toFixed(2)}`); // Total: $7.50
 
 Although `+0` and `-0` compare equal, `1 / +0` gives `Infinity` while
 `1 / -0` gives `-Infinity`. Dividing zero by zero gives `NaN`, which
-is itself a value of the `number` type.
+is itself a value of the `number` type. Use `Number.isNaN()` <sup>ES6</sup>
+to recognize it.
 
 ```javascript
 0.1 + 0.2;               // 0.30000000000000004
@@ -168,7 +175,7 @@ and precision.
 
 ### The `bigint` type
 
-Use `bigint` for **exact integers** that can exceed the safe range
+Use `bigint` <sup>ES2020</sup> for **exact integers** that can exceed the safe range
 of `number`.
 
 #### Values and limits
@@ -220,7 +227,7 @@ code units**. Each *code unit* is an unsigned 16-bit integer.
 | Length | Number of UTF-16 code units |
 | First and last indices of a nonempty string | `0` and `length - 1` |
 | Range of a code unit | 0 to 65,535 (`0x0000` to `0xFFFF`) |
-| Maximum length in ECMAScript | 9,007,199,254,740,991 ($2^{53} - 1$) code units |
+| Maximum length in ECMAScript <sup>ES6</sup> | 9,007,199,254,740,991 ($2^{53} - 1$) code units |
 
 A JavaScript engine may impose a lower limit.
 
@@ -240,6 +247,10 @@ original; // "café"
 ```
 
 #### Literals
+
+Template literals <sup>ES6</sup> use backticks and can insert expressions with
+`${...}`. A braced Unicode escape such as `\u{1F600}` <sup>ES6</sup> lets us
+write a whole code point.
 
 ```javascript
 'café';                // Single quotes
@@ -263,7 +274,7 @@ For these examples, let `word` be the string `"café"`.
 | First code unit | `word[0]` | `"c"` |
 | Last code unit | `word[word.length - 1]` | `"é"` |
 | Concatenation | `word + "!"` | `"café!"` |
-| Search | `word.includes("fé")` | `true` |
+| Search | `word.includes("fé")` <sup>ES6</sup> | `true` |
 | Extraction | `word.slice(2, 4)` | `"fé"` |
 | Uppercase | `word.toUpperCase()` | `"CAFÉ"` |
 | Convert to a string | `String(42)` | `"42"` |
@@ -294,8 +305,8 @@ What we see as one character can also combine several code points.
 | `"e\u0301"` | 2 | 2 | é |
 | `"😀"` | 2 | 1 | 😀 |
 
-Indexing reads one code unit at a time. A `for...of` loop and the
-spread syntax (`...`) read one code point at a time.
+Indexing reads one code unit at a time. Both `for...of` and array
+spread (`...`) <sup>ES6</sup> read one code point at a time.
 
 **Why can two strings look the same and still compare unequal?** We can write
 `é` as one code point or as `e` followed by a combining accent.
@@ -307,13 +318,13 @@ Strict equality (`===`) compares the exact sequence of code units.
 "é".localeCompare("e\u0301");    // 0
 ```
 
-By default, `normalize()` returns a string in **Normalization Form C**
+By default, `normalize()` <sup>ES6</sup> returns a string in **Normalization Form C**
 (NFC). In this example, it combines the letter and accent into `é`.
 Even in an NFC source file, a Unicode escape can produce a different
 sequence, as in `"e\u0301"`.
 
-For language-sensitive comparisons, use `localeCompare()`. It returns
-`0` here because the two spellings are equivalent.
+For language-sensitive comparisons, use `localeCompare()`. Since ES6,
+it must return `0` for canonically equivalent spellings like these.
 
 **How do two code units form one code point?** The code point for
 `😀` is `0x1F600`, too large for one 16-bit unit. UTF-16 uses a
@@ -326,7 +337,7 @@ For language-sensitive comparisons, use `localeCompare()`. It returns
 | Low surrogate (second) | `0xDC00` to `0xDFFF` |
 
 `charCodeAt()` reads one code unit. Starting at the first unit of a
-pair, `codePointAt()` combines both units for us.
+pair, `codePointAt()` <sup>ES6</sup> combines both units for us.
 
 ```javascript
 const high = "😀".charCodeAt(0); // 0xD83D
@@ -345,7 +356,7 @@ the string is ill-formed UTF-16.
 
 ### The `symbol` type
 
-A *symbol* is a **unique, immutable value**. In JavaScript, the key of
+A *symbol* <sup>ES6</sup> is a **unique, immutable value**. In JavaScript, the key of
 an object property can be either a string or a symbol.
 
 #### Values and limits
@@ -361,8 +372,9 @@ book.id;         // 42
 book[catalogId]; // "B-17"
 ```
 
-The brackets tell JavaScript to use the value of `catalogId` as the
-key. The string `"id"` and the symbol are **two different keys**.
+The computed property name `[catalogId]` <sup>ES6</sup> uses the value of
+`catalogId` as the key. The string `"id"` and the symbol are
+**two different keys**.
 
 Each symbol has its own **identity**. Its optional *description* helps
 us recognize it while debugging. The specification calls this internal
@@ -385,8 +397,9 @@ Symbol.iterator;  // A built-in, well-known symbol
 
 #### Operations and conversions
 
-We use `Symbol()` for a **new key**. With `Symbol.for()`, different
-parts of a program can retrieve the **same symbol** by name.
+We use `Symbol()` for a **new key**. The global symbol registry <sup>ES6</sup>
+lets different parts of a program retrieve the **same symbol** by
+name with `Symbol.for()`. Use `Symbol.keyFor()` to read that name.
 
 | Operation | Expression | Result |
 |---|---|---|
@@ -444,7 +457,7 @@ book[catalogId];        // "B-17"
 
 **Is the catalog number private?** No. Both `Object.keys()` and
 `JSON.stringify()` skip symbol keys, but we can still find them with
-`Object.getOwnPropertySymbols()`.
+`Object.getOwnPropertySymbols()` <sup>ES6</sup>.
 
 ```javascript
 const keys = Object.getOwnPropertySymbols(book);
@@ -477,7 +490,7 @@ An *object* is a **collection of properties**. Each property has a
 
 #### Values and limits
 
-A property key can be **any string** (even `""`) or **any symbol**.
+A property key can be **any string** (even `""`) or **any symbol** <sup>ES6</sup>.
 A string key is also called a *property name*. Properties defined
 directly on an object are its *own properties*. Each has a distinct key.
 
@@ -487,7 +500,7 @@ is an index, while `"01"` and `"-0"` are ordinary property names.
 
 | Kind of key | Range of index values, inclusive |
 |---|---|
-| Integer index | 0 to 9,007,199,254,740,991 ($2^{53} - 1$) |
+| Integer index <sup>ES6</sup> | 0 to 9,007,199,254,740,991 ($2^{53} - 1$) |
 | Array index | 0 to 4,294,967,294 ($2^{32} - 2$) |
 
 Every array index is an integer index. The key `"4294967295"` is an
@@ -569,7 +582,8 @@ first === { seconds: 120 };  // false
 with the key we read, JavaScript looks for it on the object's *prototype*,
 then on the next prototype, and so on. A property found this way is
 **inherited**. Here, `Object.create(timer)` makes `timer` the prototype
-of `alarm`.
+of `alarm`. To see when `seconds` becomes an own property, check
+`Object.hasOwn()` <sup>ES2022</sup> before and after the assignment.
 
 ```javascript
 const alarm = Object.create(timer);

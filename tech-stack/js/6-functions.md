@@ -34,7 +34,7 @@ called *hoisting*.
 ### Function expressions and arrows
 
 We can also create a function in an expression. If we store it in
-a `const`, we can call it by that name once the declaration runs.
+a `const` <sup>ES6</sup>, we can call it by that name once the declaration runs.
 
 ```javascript
 const double = function (n) { return n * 2; };
@@ -46,10 +46,10 @@ triple(4);   // 12
 point(3, 4); // { x: 3, y: 4 }
 ```
 
-An *arrow function* returns the value of an expression directly.
+An *arrow function* <sup>ES6</sup> returns the value of an expression directly.
 With a block body, as in `n => { return n * 3; }`, we write `return`
 ourselves. The parentheses in `({ x, y })` make the braces part of
-an object literal.
+an object literal. The shorthand `{ x, y }` <sup>ES6</sup> means `{ x: x, y: y }`.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -58,9 +58,9 @@ an object literal.
 | Syntax | What happens? |
 |---|---|
 | `function f(x) {}` | A missing argument gives `x` the value `undefined`. |
-| `function f(x = 1) {}` | The default applies if we omit the argument or pass `undefined`. Passing `null` keeps `null`. |
-| `function f(x, ...rest) {}` | The last parameter collects the remaining arguments in an array. |
-| `f(...values)` | Spread passes each value of an iterable as a separate argument. |
+| `function f(x = 1) {}` <sup>ES6</sup> | The default applies if we omit the argument or pass `undefined`. Passing `null` keeps `null`. |
+| `function f(x, ...rest) {}` <sup>ES6</sup> | The last parameter collects the remaining arguments in an array. |
+| `f(...values)` <sup>ES6</sup> | Spread passes each value of an iterable as a separate argument. |
 
 ```javascript
 function greet(greeting = "Hi", ...names) {
@@ -148,6 +148,9 @@ Each call to `makeCounter()` creates a separate `count`. Calling
 When we call an ordinary function as a *method*, `this` refers to
 the object before the dot. In `cart.total(3)`, `this` is `cart`.
 
+The method shorthand `total(quantity) { ... }` <sup>ES6</sup> defines the
+function directly in the object literal.
+
 ```javascript
 const cart = {
   price: 5,
@@ -172,7 +175,7 @@ cartTotal(3);                // 15
   This is useful when passing a method as a callback. A plain call
   such as `total(3)` loses `cart` and, in strict mode, `this` is
   `undefined`.
-- An arrow uses `this` from the surrounding scope. Use method syntax
+- An arrow function <sup>ES6</sup> uses `this` from the surrounding scope. Use method syntax
   when we want `this` to refer to the object making the call.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

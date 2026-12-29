@@ -5,8 +5,8 @@
 | What do we need? | Collection | Size |
 |---|---|---|
 | A sequence we can read by position | [`Array`](#arrays) | `length` |
-| A value for each key | [`Map`](#maps-and-sets) | `size` |
-| A set of distinct values | [`Set`](#maps-and-sets) | `size` |
+| A value for each key | [`Map`](#maps-and-sets) <sup>ES6</sup> | `size` |
+| A set of distinct values | [`Set`](#maps-and-sets) <sup>ES6</sup> | `size` |
 
 ### Arrays
 
@@ -31,8 +31,8 @@ array, the last position is always `length - 1`.
 #### Traversal
 
 A [`for` loop](./5-control-flow.md#for-keyword) gives us control over
-the indices. A `for...of` loop gives us each value. Use `entries()`
-when we need both the index and the value.
+the indices. A `for...of` loop <sup>ES6</sup> gives us each value. Combine
+`entries()` with destructuring <sup>ES6</sup> to read both the index and the value.
 
 ```javascript
 const names = ["Ada", "Lin"];
@@ -65,15 +65,15 @@ for (const [index, name] of names.entries()) {
 - `slice(start, end)` copies the range up to, but excluding, `end`.
 
 **How do we find or transform values?** These expressions leave
-`a` unchanged. In `n => n > 2`, the [callback](./6-functions.md)
-receives an element and tests whether it is greater than `2`.
+`a` unchanged. The arrow function `n => n > 2` <sup>ES6</sup> is a
+[callback](./6-functions.md#callbacks) that tests one element at a time.
 
 | Operation | Expression | Result |
 |---|---|---|
-| Test membership | `a.includes(4)` | `true` |
+| Test membership | `a.includes(4)` <sup>ES2016</sup> | `true` |
 | Find a position | `a.indexOf(4)` | `1` |
-| Find the first match | `a.find(n => n > 2)` | `4` |
-| Find its position | `a.findIndex(n => n > 2)` | `1` |
+| Find the first match | `a.find(n => n > 2)` <sup>ES6</sup> | `4` |
+| Find its position | `a.findIndex(n => n > 2)` <sup>ES6</sup> | `1` |
 | Test at least one element | `a.some(n => n > 2)` | `true` |
 | Test every element | `a.every(n => n > 2)` | `false` |
 | Keep all matches | `a.filter(n => n > 2)` | `[4, 6]` |
@@ -91,8 +91,8 @@ Use `forEach()` to perform an action for each element. For example,
 #### Pitfalls
 
 **Why does `10` come before `2`?** By default, `sort()` compares
-elements as strings. It rearranges the original array. Here we sort
-a copy numerically by passing a comparison function.
+elements as strings. It rearranges the original array. Array spread
+(`[...prices]`) <sup>ES6</sup> lets us sort a copy with a numeric comparison function.
 
 ```javascript
 const prices = [2, 10, 3];
@@ -123,14 +123,15 @@ slots[1];     // undefined
 
 **Why does `new Array(3).map(...)` skip every position?** The array
 starts with three holes. To fill each position as we create the array,
-use `Array.from({ length: 3 }, (_, i) => i + 1)` to get `[1, 2, 3]`.
+use `Array.from({ length: 3 }, (_, i) => i + 1)` <sup>ES6</sup> to get `[1, 2, 3]`.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Maps and sets
 
 A **map** associates each key with one value. A **set** keeps one
-copy of each distinct value. Both iterate in insertion order.
+copy of each distinct value. Both `Map` and `Set` <sup>ES6</sup> iterate in
+insertion order.
 
 ```javascript
 const orders = ["tea", "coffee", "tea"];
@@ -151,13 +152,16 @@ counts.has("milk"); // false
 [...counts];        // [["tea", 2], ["coffee", 1]]
 ```
 
+The `??` operator <sup>ES2020</sup> supplies the initial count of `0` when
+`counts.get(drink)` returns `undefined`.
+
 - `get()` returns `undefined` for a missing key. Use `has()` if
   `undefined` could itself be a stored value.
 - Use `delete()` to remove one entry and `clear()` to remove them all.
 - Any value can be a map key or a set member. Objects match by
   identity. Two `NaN` values match, as do `+0` and `-0`.
 
-Use a **`WeakMap`** or **`WeakSet`** to track objects without keeping
+Use a **`WeakMap`** or **`WeakSet`** <sup>ES6</sup> to track objects without keeping
 them alive solely because they appear as keys or members. Neither
 collection exposes its size or lets us list its entries.
 
@@ -166,13 +170,13 @@ collection exposes its size or lets us list its entries.
 ### Iterators and generators
 
 An *iterable* supplies an **iterator** through
-[`Symbol.iterator`](./2-data-types.md#the-symbol-type). Each call to
+[`Symbol.iterator`](./2-data-types.md#the-symbol-type) <sup>ES6</sup>. Each call to
 `next()` asks the iterator for a value. A `done` flag tells us when
 the iteration is over.
 
-A **generator function** (`function*`) lets us produce values on
+A **generator function** (`function*`) <sup>ES6</sup> lets us produce values on
 demand. Calling it returns a generator, which is both an iterator
-and an iterable. Each `yield` supplies one value and pauses the function.
+and an iterable. Each `yield` <sup>ES6</sup> supplies one value and pauses the function.
 
 ```javascript
 function* countdown(n) {

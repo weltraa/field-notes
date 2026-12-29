@@ -2,6 +2,12 @@
 
 ## Program structure
 
+> **ES6+** means [ES6 (2015)](https://262.ecma-international.org/6.0/) and
+> [later editions](https://262.ecma-international.org/13.0/#sec-intro).
+> Superscripts show when a feature entered the standard. For example,
+> `const` <sup>ES6</sup> dates to 2015. We mark features where we explain them
+> and omit repeated labels in later examples.
+
 ### Entry point
 
 The host, such as a browser or Node.js, loads the source. The engine
@@ -17,7 +23,7 @@ without a separate build step or a `main()` function.
 A **script** can share global variables with other scripts on the page.
 If one script fails, a later independent script can still run.
 
-A **module** has its own scope. Its dependencies normally run before
+A **module** <sup>ES6</sup> has its own scope. Its dependencies normally run before
 its body. See [Modules](./11-modules.md) for a two-file example.
 
 Modules use **strict mode** automatically. It turns mistakes such as
@@ -42,7 +48,7 @@ if (quantity > 0) {
 }
 ```
 
-Here, `price * quantity` is an expression, `const total = ...` is a
+Here, `price * quantity` is an expression, `const` <sup>ES6</sup> introduces a
 declaration and `if` is a statement. The braces group the declaration
 and the call into a **block**. We can use `total` only inside it.
 
@@ -92,6 +98,10 @@ HoistableDeclaration ::= FunctionDeclaration
                        | AsyncFunctionDeclaration
                        | AsyncGeneratorDeclaration
 ```
+
+- Classes, generators and lexical declarations <sup>ES6</sup>
+- Async functions <sup>ES2017</sup>
+- Async generators <sup>ES2018</sup>
 
 We use `let` and `const` in lexical declarations. A `var` declaration
 appears under `VariableStatement` in the grammar. All three introduce

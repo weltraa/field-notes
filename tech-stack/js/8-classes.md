@@ -2,13 +2,17 @@
 
 ## Classes
 
-A *class* defines how to create objects that share the same methods.
+A *class* <sup>ES6</sup> defines how to create objects that share the same methods.
 Each object we create with `new` is an **instance** of the class.
 
 ### Constructors and instances
 
 Suppose we need several [timers](./2-data-types.md#the-object-type).
 Each one keeps its own time, but they all count seconds the same way.
+
+The constructor, default parameter and methods use ES6 syntax.
+Running this example requires ES2022 because it declares both
+a private field (`#seconds;`) and a public field (`paused = false;`).
 
 ```javascript
 class Timer {
@@ -52,10 +56,10 @@ a [`ReferenceError`](./4-variables.md#hoisting-and-the-temporal-dead-zone).
 
 | Member | Where do we use it? | What does it do? |
 |---|---|---|
-| Public field | `game.paused` | Stores a value we can read or change directly. |
-| Private field | `this.#seconds` | Only code inside `Timer` can read or change this field directly. |
-| Instance method | `game.tick()` | Works with the instance we called it on. |
-| Static method | `Timer.fromMinutes(2)` | Runs on the class. Here it creates a timer from minutes. |
+| Public field <sup>ES2022</sup> | `game.paused` | Stores a value we can read or change directly. |
+| Private field <sup>ES2022</sup> | `this.#seconds` | Only code inside `Timer` can read or change this field directly. |
+| Instance method <sup>ES6</sup> | `game.tick()` | Works with the instance we called it on. |
+| Static method <sup>ES6</sup> | `Timer.fromMinutes(2)` | Runs on the class. Here it creates a timer from minutes. |
 
 **What do two instances share?** Each timer has its own fields.
 Both timers find `tick` and `read` on the same *prototype*.
@@ -77,7 +81,7 @@ the class is a `SyntaxError`. Use `game.read()` to get the time.
 
 ### Inheritance
 
-With `extends`, a *subclass* can reuse methods from a *base class*
+With `extends` <sup>ES6</sup>, a *subclass* can reuse methods from a *base class*
 and **override** the ones it needs to change. Here we keep `tick()`
 and add a name to the result of `read()`.
 
@@ -100,7 +104,7 @@ tea instanceof NamedTimer; // true
 tea instanceof Timer;      // true
 ```
 
-- `super(seconds)` calls the base constructor. In a subclass constructor,
+- `super(seconds)` <sup>ES6</sup> calls the base constructor. In a subclass constructor,
   call `super()` before using `this`. If we omit the constructor, the
   default one forwards the arguments to the base class.
 - `super.read()` calls the base method with `tea` as `this`. That method
