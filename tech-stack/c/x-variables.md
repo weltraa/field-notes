@@ -247,6 +247,9 @@ also define its own `ticket_price` without a name conflict.
 Inside a block, `int count = 0;` and `auto int count = 0;` mean the
 same thing. Each time we enter the block, we get a new `count`.
 
+Without an initializer, an automatic variable has an **indeterminate value**. 
+Reading it before assigning a value can cause **undefined behavior**.
+
 `return count;` gives the caller a copy of the value. Never return
 `&count` because `count` ceases to exist when we leave the block.
 
@@ -263,6 +266,9 @@ reaches its declaration and ends when execution leaves its scope.
 A local variable declared `static` lives for the entire program and
 keeps its value between calls. Its name still has block scope and
 no linkage.
+
+An `int` with static storage duration starts at `0` if we omit its
+initializer.
 
 ```c
 #include <stdio.h>
@@ -285,21 +291,6 @@ C initializes `count` to `0` **once**. The first call leaves it at
 ---
 
 <!-- TODO:
-  - Explain lifetimes:
-    **Does a variable start at zero?** An ordinary local variable like
-    `sold` needs a value before we read it. An `int` with
-    [static storage duration](./9-scope-linkage-and-storage-duration.md)
-    starts at zero if we omit its initializer.
-
-    **What if we omit the initializer?** For an `int`, the answer depends
-    on its **storage duration**.
-
-    - An ordinary local variable like `sold` has **automatic storage duration**.
-      Its value is **indeterminate** until we assign to it. Reading it
-      before then can lead to **undefined behavior**.
-    - An `int` defined outside any function or declared `static` inside
-      one has **static storage duration**. C initializes it to `0`.
-
   - Explain constants (not literals):
     ### Naming a constant <sup>C89</sup>
 
