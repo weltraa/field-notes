@@ -131,6 +131,35 @@ to it afterward.
 > its value at runtime. An `enum` constant like `CAPACITY` names an
 > integer value fixed at compile time.
 
+### The `volatile` qualifier
+
+An object declared `volatile` may change outside the normal flow of
+the program. For example, a device can update its status register
+between two reads.
+
+```c
+extern const volatile unsigned int status;
+```
+
+- `const` prevents us from assigning a value to `status`.
+- `volatile` requires the compiler to perform each read of `status`,
+  even if the program hasn't written to it.
+
+```c
+int status_changed(void) {
+  unsigned int first = status;
+  unsigned int second = status;
+
+  return first != second;
+}
+```
+
+`status_changed` returns `1` if the two readings differ and `0` if
+they match.
+
+> [!NOTE]
+> `volatile` alone does not guarantee atomicity or thread synchronization.
+
 ### Lifetimes
 
 | Question | Concept |
@@ -309,18 +338,3 @@ C initializes `count` to `0` **once**. The first call leaves it at
 `1`, so the second call increments it to `2`.
 
 ---
-
-<!-- TODO:
-  - Pointers and casts involving `const`:
-    For an object defined with `const`, attempting to modify it through
-    a cast has undefined behavior. A pointer to `const` can also provide
-    a read-only view of an object that other code may change.
-
-  - `volatile` keyword: 
-    **What about `volatile`?** A value can change outside the normal
-    flow of the program, as with a hardware status register. With
-    `const volatile unsigned int status`, the program can read the
-    value but can't assign to it through `status`. The implementation
-    must respect volatile accesses even if the same read appears twice.
-    `volatile` alone doesn't make an update atomic.
--->
