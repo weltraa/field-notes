@@ -208,6 +208,10 @@ int main(void) {
 }
 ```
 
+At file scope, `int orders;` is a *tentative definition*. Without a
+full definition in the same translation unit, it acts as `int orders = 0;`.
+Putting it in `orders.h` would define `orders` in both `.c` files.
+
 > [!NOTE]
 > If `static int orders;` appears earlier at file scope and is still
 > visible, `extern int orders;` preserves its **internal linkage**.
@@ -279,21 +283,6 @@ C initializes `count` to `0` **once**. The first call leaves it at
 `1`, so the second call increments it to `2`.
 
 ---
-
-<!-- PRIORITY:
-  - Pending #1
-    **Why avoid `int orders;` in the header?** At file scope, that
-    line is a *tentative definition*. If the translation unit has no
-    full definition, C supplies a zero-initialized one at its end.
-    Including the header in several source files could give us multiple
-    definitions of the same external object.
-
-  - Pending #2
-    **How can two libraries avoid a name clash?** Keep helpers `static`
-    and give related public functions a short prefix, as in
-    [`bin_create` and `bin_destroy`](./22-header-files-and-modular-programming.md#an-opaque-handle-c89).
-    For portable external names, make the difference visible early.
--->
 
 <!-- TODO:
   - Explain lifetimes:
