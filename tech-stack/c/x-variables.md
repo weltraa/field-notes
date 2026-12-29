@@ -154,6 +154,24 @@ A *translation* unit is the complete piece of source code that the compiler proc
 | Internal | `static int orders;` at file scope | Only this translation unit can refer to it by that name. |
 | None | `int orders;` inside a block | This declaration introduces its own local object. |
 
+##### Internal linkage with `static`
+
+At file scope, `static` gives a function or variable name **internal linkage**. 
+Only the current translation unit can refer to it by name.
+
+```c
+static int ticket_price(void) {
+  return 250;
+}
+
+int ticket_total(int sold) {
+  return ticket_price() * sold;
+}
+```
+
+Another translation unit can declare and call `ticket_total`. It can
+also define its own `ticket_price` without a name conflict.
+
 #### Storage duration
 
 | Duration | Example | How long does the object live? |
@@ -178,28 +196,29 @@ An automatic **variable length array** <sup>C99</sup> can begin its
 lifetime partway through a block. Its lifetime starts when execution
 reaches its declaration and ends when execution leaves its scope.
 
-##### `static` keyword
+##### Static storage
 
-A local `static` keeps the count between calls.
+A local variable declared `static` lives for the entire program and
+keeps its value between calls. Its name still has block scope and
+no linkage.
 
 ```c
 #include <stdio.h>
 
-static int next_ticket(void) {
+int next_ticket(void) {
   static int count;
   return ++count;
 }
 
-int main(void){
+int main(void) {
   printf("%d\n", next_ticket());  /* => 1 */
   printf("%d\n", next_ticket());  /* => 2 */
   return 0;
 }
 ```
 
-- On `next_ticket`, `static` gives the function name internal linkage.
-- On `count`, `static` gives the object static storage duration.
-  Its name still has block scope and no linkage.
+C initializes `count` to `0` **once**. The first call leaves it at
+`1`, so the second call increments it to `2`.
 
 ---
 
