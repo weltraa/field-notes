@@ -148,6 +148,51 @@ inner variable. This is called *shadowing*. After the block ends,
 
 #### Storage duration
 
+| Duration | Example | How long does the object live? |
+|---|---|---|
+| Automatic | Ordinary local `int count;` | From entry into its block until execution leaves the block. |
+| Static | A file-scope object or a local declared `static` | For the whole execution of the program. |
+| Allocated | An object created by `malloc` | Until deallocated, usually with [`free`](./x-dynamic-memory-management.md). |
+
+
+An automatic [variable length array](./10-arrays.md) <sup>C99</sup>
+starts its lifetime when execution reaches its declaration. It
+lasts until execution leaves the scope of that declaration.
+
+Never return the address of an ordinary automatic local variable.
+Once the call ends, that object is gone. Returning a copy of its
+value, as in `return count;`, is fine.
+
+The keyword `auto` makes the usual local storage duration explicit.
+`register` suggests fast access for a local variable or parameter.
+The compiler can ignore the suggestion, but C still forbids applying
+`&` to a variable declared `register`.
+
+
+##### `static` keyword
+
+A local `static` keeps the count between calls.
+
+```c
+#include <stdio.h>
+
+static int next_ticket(void) {
+  static int count;
+  return ++count;
+}
+
+int main(void){
+  printf("%d\n", next_ticket());  /* => 1 */
+  printf("%d\n", next_ticket());  /* => 2 */
+  return 0;
+}
+```
+
+- On `next_ticket`, `static` gives the function name internal linkage.
+- On `count`, `static` gives the object static storage duration.
+  Its name still has block scope and no linkage.
+
+
 ---
 
 <!-- TODO:
