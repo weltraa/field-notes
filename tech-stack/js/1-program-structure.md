@@ -1,12 +1,5 @@
 ## Program structure
 
-A JavaScript program can be as small as one statement. Save this line
-in `hello.mjs` and run `node hello.mjs` from the same directory.
-
-```javascript
-console.log("Hello, world!"); // Hello, world!
-```
-
 ### Entry point
 
 The host, such as a browser or Node.js, loads the source. The engine
@@ -50,11 +43,6 @@ declaration and `if` is a statement. The braces group the declaration
 and the call into a **block**. We can use `total` only inside it.
 
 ### Reading the grammar
-
-The rules below use simplified *Extended Backus–Naur Form* (EBNF).
-Read `::=` as “can be written as”. Quotes mark literal text, `|`
-separates alternatives, `[ ]` marks an optional part and `{ }` means
-zero or more repetitions.
 
 ```ebnf
 Script ::= { Statement | Declaration }
