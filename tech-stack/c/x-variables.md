@@ -1,12 +1,3 @@
-<!-- TODO:
-
-  Explain:
-    - Initialization
-    - Declaration without initialization (garbage value?)
-    - Assignment (operators += not yet.)
-
--->
-
 <a id='top'></a>
 
 ## Variables
@@ -44,19 +35,63 @@ We can't use any of these **keywords** as variable names.
 
 ### Declarations
 
-<!-- TODO: Explain difference?
-  -  A definition of a variable also provides storage for it.
--->
+A *declaration* tells the compiler a variable's **name** and **type**.
+A *definition* is a declaration that also **reserves storage** for
+the variable.
 
-A *declaration* tells the compiler about the **name** and its **type**.
+```c
+extern int price; /* Declaration only */
+int price = 250;  /* Definition with an initializer */
 
-<!-- TODO: add code snippets? -->
-In C89, put declarations at the beginning of each block. We can open a nested
-block with braces if we need a new local variable after a statement.
-In C99, we can declare it where we first need it.
+int revenue(void) {
+  int sold;       /* Definition without an initializer */
+
+  sold = 3;       /* Assignment */
+  return price * sold;
+}
+```
+
+In C89, all declarations (including variable definitions) must come
+**before the first statement** in each block. In C99, we can
+mix declarations and statements **in the same block**.
+
+**C89**
+
+```c
+int remaining(void) {
+  int sold;
+
+  sold = 3;
+  {
+    int left = 10 - sold;
+    return left;
+  }
+}
+```
+
+**C99**
+
+```c
+int remaining(void) {
+  int sold;
+
+  sold = 3;
+  int left = 10 - sold;
+  return left;
+}
+```
+
+### Initialization and assignment
+
+The two uses of `=` in the first example serve different purposes.
+
+- **Initialization** gives a variable its starting value. In
+  `int price = 250;`, the *initializer* is `250`.
+- **Assignment** stores a value in an existing variable. The statement
+  `sold = 3;` is an assignment even though it's the first time we
+  give `sold` a value.
 
 ---
-
 
 <!-- TODO:
   - Explain lifetimes:
@@ -65,6 +100,14 @@ In C99, we can declare it where we first need it.
     [static storage duration](./9-scope-linkage-and-storage-duration.md)
     starts at zero if we omit its initializer.
 
+    **What if we omit the initializer?** For an `int`, the answer depends
+    on its **storage duration**.
+
+    - An ordinary local variable like `sold` has **automatic storage duration**.
+      Its value is **indeterminate** until we assign to it. Reading it
+      before then can lead to **undefined behavior**.
+    - An `int` defined outside any function or declared `static` inside
+      one has **static storage duration**. C initializes it to `0`.
 
   - Explain constants (not literals):
     ### Naming a constant <sup>C89</sup>
@@ -78,7 +121,6 @@ In C99, we can declare it where we first need it.
     For an object defined with `const`, attempting to modify it through
     a cast has undefined behavior. A pointer to `const` can also provide
     a read-only view of an object that other code may change.
-
 
   - `volatile` keyword: 
     **What about `volatile`?** A value can change outside the normal
