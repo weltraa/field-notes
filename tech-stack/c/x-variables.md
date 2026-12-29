@@ -53,6 +53,8 @@ the minimum number of significant characters depends on [linkage](#linkage).
 | `double` | `int` | `switch` | `_Imaginary` <sup>C99</sup> |
 | | `long` | | |
 
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
 ### Declarations and definitions
 
 A *declaration* tells the compiler a variable's **name** and **type**.
@@ -101,6 +103,8 @@ int remaining(void) {
 }
 ```
 
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
 ### Initialization and assignment
 
 The two uses of `=` in the first example serve different purposes.
@@ -111,6 +115,8 @@ The two uses of `=` in the first example serve different purposes.
   `sold = 3;` is an assignment even though it's the first time we
   give `sold` a value.
 
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
 ### `const` objects and named constants
 
 The `const` keyword is a **type qualifier**. We can initialize an
@@ -119,17 +125,38 @@ to it afterward.
 
 **Naming constants**
 
-| Form | Purpose |
-|---|---|
-| `const int price = 250;` | Define a read-only object of type `const int`. |
-| `enum { CAPACITY = 10 };` | Define a named integer constant. |
-| `#define CAPACITY 10` | Define a macro that expands to `10` during preprocessing. |
+<table>
+  <thead>
+    <tr>
+      <th>Form</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>const int price = 250;</code></td>
+      <td>Define a read-only object of type <code>const int</code>.</td>
+    </tr>
+    <tr>
+      <td><code>enum { CAPACITY = 10 };</code></td>
+      <td>Define a named integer constant.</td>
+    </tr>
+    <tr>
+      <td><code>#define CAPACITY 10</code></td>
+      <td>
+        Define a macro that expands to <code>10</code> during preprocessing.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 > [!NOTE]
 > In `const int price = 250;`, `250` is an **integer constant** and
 > `price` names a **read-only object**. A local `const` object can get
 > its value at runtime. An `enum` constant like `CAPACITY` names an
 > integer value fixed at compile time.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ### The `volatile` qualifier
 
@@ -160,6 +187,8 @@ they match.
 > [!NOTE]
 > `volatile` alone does not guarantee atomicity or thread synchronization.
 
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
 ### Lifetimes
 
 | Question | Concept |
@@ -168,15 +197,50 @@ they match.
 | Can two declarations refer to the same object or function? | **Linkage** |
 | How long does the object exist? | **Storage duration** |
 
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
 #### Scope
 
 <!-- TODO: 4th row requires better explanation! -->
-| Scope | Where the name is available |
-|---|---|
-| File | From its declaration to the end of the translation unit, unless hidden. |
-| Block | A block groups code inside braces (`{ ... }`), as in a function body. A local name is visible from its declaration to the end of its block, unless hidden. Parameters are visible throughout the function body. |
-| Function prototype | Parameter names last only until the end of the function declarator. |
-| Function | Only labels have this scope. A label like `done:` marks a statement. Within the same function, `goto done;` can jump to that statement even if the label appears later. |
+<table>
+  <thead>
+    <tr>
+      <th>Scope</th>
+      <th>Where the name is available</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>File</td>
+      <td>
+        From its declaration to the end of the translation unit, unless hidden.
+      </td>
+    </tr>
+    <tr>
+      <td>Block</td>
+      <td>
+        A block groups code inside braces (<code>{ ... }</code>), as in a
+        function body. A local name is visible from its declaration to the end
+        of its block, unless hidden. Parameters are visible throughout the
+        function body.
+      </td>
+    </tr>
+    <tr>
+      <td>Function prototype</td>
+      <td>
+        Parameter names last only until the end of the function declarator.
+      </td>
+    </tr>
+    <tr>
+      <td>Function</td>
+      <td>
+        Only labels have this scope. A label like <code>done:</code> marks a
+        statement. Within the same function, <code>goto done;</code> can jump to
+        that statement even if the label appears later.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 A nested block can use variables from the surrounding block.
 **What happens if both blocks declare `price`?**
@@ -210,15 +274,40 @@ inner variable. This is called *shadowing*. After the block ends,
 > warning can help you catch accidental reads or writes to the wrong
 > variable.
 
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
 #### Linkage
 
 A *translation* unit is the complete piece of source code that the compiler processes as a single unit, after all preprocessing directives have been resolved.
 
-| Linkage | Example | What shares the name? |
-|---|---|---|
-| External | `int orders = 0;` at file scope | Other translation units can declare the same object. |
-| Internal | `static int orders;` at file scope | Only this translation unit can refer to it by that name. |
-| None | `int orders;` inside a block | This declaration introduces its own local object. |
+<table>
+  <thead>
+    <tr>
+      <th>Linkage</th>
+      <th>Example</th>
+      <th>What shares the name?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>External</td>
+      <td><code>int orders = 0;</code> at file scope</td>
+      <td>Other translation units can declare the same object.</td>
+    </tr>
+    <tr>
+      <td>Internal</td>
+      <td><code>static int orders;</code> at file scope</td>
+      <td>Only this translation unit can refer to it by that name.</td>
+    </tr>
+    <tr>
+      <td>None</td>
+      <td><code>int orders;</code> inside a block</td>
+      <td>This declaration introduces its own local object.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ##### Sharing a variable with `extern`
 
@@ -265,6 +354,8 @@ Putting it in `orders.h` would define `orders` in both `.c` files.
 > If `static int orders;` appears earlier at file scope and is still
 > visible, `extern int orders;` preserves its **internal linkage**.
 
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
 ##### Internal linkage with `static`
 
 At file scope, `static` gives a function or variable name **internal linkage**. 
@@ -283,13 +374,41 @@ int ticket_total(int sold) {
 Another translation unit can declare and call `ticket_total`. It can
 also define its own `ticket_price` without a name conflict.
 
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
 #### Storage duration
 
-| Duration | Example | How long does the object live? |
-|---|---|---|
-| Automatic | Ordinary local `int count;` | From entry into its block until execution leaves the block. |
-| Static | A file-scope object or a local declared `static` | For the whole execution of the program. |
-| Allocated | An object created by `malloc` | Until deallocated, usually with [`free`](./x-dynamic-memory-management.md). |
+<table>
+  <thead>
+    <tr>
+      <th>Duration</th>
+      <th>Example</th>
+      <th>How long does the object live?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Automatic</td>
+      <td>Ordinary local <code>int count;</code></td>
+      <td>From entry into its block until execution leaves the block.</td>
+    </tr>
+    <tr>
+      <td>Static</td>
+      <td>A file-scope object or a local declared <code>static</code></td>
+      <td>For the whole execution of the program.</td>
+    </tr>
+    <tr>
+      <td>Allocated</td>
+      <td>An object created by <code>malloc</code></td>
+      <td>
+        Until deallocated, usually with
+        <a href='./x-dynamic-memory-management.md'><code>free</code></a>.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ##### Automatic storage
 
@@ -309,6 +428,8 @@ hint, C forbids taking the address of a `register` variable with `&`.
 An automatic **variable length array** <sup>C99</sup> can begin its
 lifetime partway through a block. Its lifetime starts when execution
 reaches its declaration and ends when execution leaves its scope.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ##### Static storage
 
@@ -336,5 +457,7 @@ int main(void) {
 
 C initializes `count` to `0` **once**. The first call leaves it at
 `1`, so the second call increments it to `2`.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
