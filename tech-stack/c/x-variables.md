@@ -16,10 +16,27 @@ A variable's name is an *identifier*.
 -->
 - Start with a letter or an underscore (`_`), then use any combination of 
   letters, digits and underscores.
-- **Identifiers** are **case-sensitive**.
+- **Identifiers** are **case-sensitive**, with a possible exception
+  for external names in C89.
 - **Leading underscores** have **special reservation rules**.
 - C99 also allows certain other characters through **universal character
 names**, as in `caf\u00E9` for `café`.
+
+**Significant characters**
+
+An implementation may use only the first few characters to distinguish
+one identifier from another. For names using the basic character set,
+the minimum number of significant characters depends on [linkage](#linkage).
+
+| Identifier | <sup>C89</sup> | <sup>C99</sup> |
+|---|---|---|
+| Without external linkage | 31 | 63 |
+| With external linkage | 6 | 31 |
+
+> [!NOTE]
+> C89 allows implementations to ignore case in external names and
+> consider only the first six characters. For example, `basket_add`
+> and `basket_get` may both be treated as `basket`.
 
 **Keywords**
 
@@ -264,13 +281,6 @@ C initializes `count` to `0` **once**. The first call leaves it at
 ---
 
 <!-- PRIORITY:
-  - Identifier details:
-    - <sup>C89</sup> An implementation may use just the first
-      six characters and ignore case. `basket_add` and `basket_get`
-      can both look like `basket`.
-    - <sup>C99</sup> At least 31 initial characters of ordinary
-      external identifiers are significant, and case matters.
-
   - Pending #1
     **Why avoid `int orders;` in the header?** At file scope, that
     line is a *tentative definition*. If the translation unit has no
