@@ -1,0 +1,105 @@
+## Classes
+
+A *class* defines how to create objects that share the same methods.
+Each object we create with `new` is an **instance** of the class.
+
+### Constructors and instances
+
+Suppose we need several [timers](./2-data-types.md#the-object-type).
+Each one keeps its own time, but they all count seconds the same way.
+
+```javascript
+class Timer {
+  #seconds;
+  paused = false;
+
+  constructor(seconds = 0) {
+    this.#seconds = seconds;
+  }
+
+  tick() {
+    if (!this.paused) this.#seconds++;
+  }
+
+  read() {
+    return `${this.#seconds} s`;
+  }
+
+  static fromMinutes(minutes) {
+    return new Timer(minutes * 60);
+  }
+}
+
+const game = new Timer(10);
+const oven = Timer.fromMinutes(2);
+
+game.tick();
+game.read(); // "11 s"
+oven.read(); // "120 s"
+```
+
+`new Timer(10)` creates an object and runs the **constructor** with
+that object as [`this`](./6-functions.md#methods-and-this). Calling
+`Timer(10)` without `new` throws a `TypeError`. A class declaration
+has block scope. Using `Timer` before its declaration runs gives us
+a [`ReferenceError`](./4-variables.md#hoisting-and-the-temporal-dead-zone).
+
+### Fields and methods
+
+| Member | Where do we use it? | What does it do? |
+|---|---|---|
+| Public field | `game.paused` | Stores a value we can read or change directly. |
+| Private field | `this.#seconds` | Only code inside `Timer` can read or change this field directly. |
+| Instance method | `game.tick()` | Works with the instance we called it on. |
+| Static method | `Timer.fromMinutes(2)` | Runs on the class. Here it creates a timer from minutes. |
+
+**What do two instances share?** Each timer has its own fields.
+Both timers find `tick` and `read` on the same *prototype*.
+
+```javascript
+game.paused = true;
+game.tick();
+game.read();             // "11 s"
+oven.paused;             // false
+
+game.tick === oven.tick;                        // true
+Object.getPrototypeOf(game) === Timer.prototype; // true
+```
+
+The `#` is part of the private name. Writing `game.#seconds` outside
+the class is a `SyntaxError`. Use `game.read()` to get the time.
+
+### Inheritance
+
+With `extends`, a *subclass* can reuse methods from a *base class*
+and **override** the ones it needs to change. Here we keep `tick()`
+and add a name to the result of `read()`.
+
+```javascript
+class NamedTimer extends Timer {
+  constructor(name, seconds) {
+    super(seconds);
+    this.name = name;
+  }
+
+  read() {
+    return `${this.name}: ${super.read()}`;
+  }
+}
+
+const tea = new NamedTimer("Tea", 30);
+tea.tick();
+tea.read();                // "Tea: 31 s"
+tea instanceof NamedTimer; // true
+tea instanceof Timer;      // true
+```
+
+- `super(seconds)` calls the base constructor. In a subclass constructor,
+  call `super()` before using `this`. If we omit the constructor, the
+  default one forwards the arguments to the base class.
+- `super.read()` calls the base method with `tea` as `this`. That method
+  can read `#seconds` because we defined it inside `Timer`.
+
+---
+
+← [7. Collections](./7-collections.md) · [Contents](./README.md#contents) · [9. Errors](./9-errors.md) →

@@ -1,39 +1,191 @@
-  - **4.1. Operadores relacionales y de igualdad — `<`, `<=`, `>`, `>=`, `==`, `!=`, `===` y `!==`**
-    - [ECMA-262 §12.9 · Relaciones de orden](https://262.ecma-international.org/6.0/#sec-relational-operators)
-    - [ECMA-262 §12.10 · Igualdad](https://262.ecma-international.org/6.0/#sec-equality-operators)
-    - [MDN · Comparaciones](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators)
-    - [MDN · Igualdad estricta y no estricta](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness)
-    - [Haverbeke, cap. 1 · Comparison](https://eloquentjavascript.net/3rd_edition/01_values.html#i_Lfz4mKO9Tg)
-    - [JavaScript.info · Igualdad estricta](https://es.javascript.info/comparison#igualdad-estricta)
+## Expressions and operators
 
-  - **4.2. Operadores lógicos `!`, `&&` y `||`**
-    - [ECMA-262 §12.5.12 · Negación](https://262.ecma-international.org/6.0/#sec-logical-not-operator)
-    - [ECMA-262 §12.12 · Operadores lógicos binarios](https://262.ecma-international.org/6.0/#sec-binary-logical-operators)
-    - [MDN · Operadores lógicos](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#logical_operators)
-    - [Haverbeke, cap. 1 · Logical operators](https://eloquentjavascript.net/3rd_edition/01_values.html#i_pdqDW7Pebo)
-    - [JavaScript.info · Operadores lógicos](https://es.javascript.info/logical-operators)
+An *expression* produces a value. In `2 + 3`, the `+` is the **operator**,
+`2` and `3` are its **operands**, and the result is `5`.
 
+For expressions with several operators, see the
+[precedence table](#precedence-and-associativity).
 
-  - **4.6. Incremento y decremento en forma prefija y posfija**
-    - [ECMA-262 §12.4 · Operadores posfijos](https://262.ecma-international.org/6.0/#sec-postfix-expressions)
-    - [ECMA-262 §12.5.7 · Incremento prefijo](https://262.ecma-international.org/6.0/#sec-prefix-increment-operator)
-    - [ECMA-262 §12.5.8 · Decremento prefijo](https://262.ecma-international.org/6.0/#sec-prefix-decrement-operator)
-    - [MDN · Incremento](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Increment)
-    - [MDN · Decremento](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Decrement)
-    - [Haverbeke, cap. 2 · Updating bindings succinctly](https://eloquentjavascript.net/3rd_edition/02_program_structure.html#h_1JSoOGP+6B)
-    - [JavaScript.info · Incremento y decremento](https://es.javascript.info/operators#incremento-decremento)
+### Arithmetic
 
+| Operation | Expression | Result |
+|---|---|---|
+| Addition and subtraction | `7 + 2`, `7 - 2` | `9`, `5` |
+| Multiplication and division | `7 * 2`, `7 / 2` | `14`, `3.5` |
+| Remainder | `7 % 2` | `1` |
+| Exponentiation | `7 ** 2` | `49` |
+| Convert to a number | `+"7"` | `7` |
+| Negate a value | `-(-7)` | `7` |
 
-  - **2.4. Operadores aritméticos `+`, `-`, `*`, `/` y `%`**
-    - [ECMA-262 §12.6 · Operadores multiplicativos](https://262.ecma-international.org/6.0/#sec-multiplicative-operators)
-    - [ECMA-262 §12.7 · Operadores aditivos](https://262.ecma-international.org/6.0/#sec-additive-operators)
-    - [MDN · Solo los cinco operadores indicados](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#arithmetic_operators)
-    - [Haverbeke, cap. 1 · Arithmetic](https://eloquentjavascript.net/3rd_edition/01_values.html#i_RfBT3HMnYs)
-    - [JavaScript.info · Resto](https://es.javascript.info/operators#resto)
+The binary `+` also [joins strings](./2-data-types.md#the-string-type).
+For example, `"7" + 2` gives `"72"`.
 
-  - **2.5. Precedencia de operadores y agrupación con paréntesis**
-    - [ECMA-262 §12 · Gramática de expresiones](https://262.ecma-international.org/6.0/#sec-ecmascript-language-expressions)
-    - [ECMA-262 §12.2.10 · Agrupación](https://262.ecma-international.org/6.0/#sec-grouping-operator)
-    - [MDN · Precedencia y asociatividad](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence)
-    - [Haverbeke, cap. 1 · Arithmetic](https://eloquentjavascript.net/3rd_edition/01_values.html#i_RfBT3HMnYs)
-    - [JavaScript.info · Precedencia del operador](https://es.javascript.info/operators#precedencia-del-operador)
+**How many pairs can we make from seven items?** Both `7` and `3.5`
+have the type `number`. To count whole pairs, we can drop the fractional
+part of the quotient with `Math.trunc()`.
+
+```javascript
+Math.trunc(7 / 2);  // 3
+7 % 2;              // 1
+Math.trunc(-7 / 2); // -3
+-7 % 2;             // -1
+```
+
+Truncation moves toward zero. A nonzero remainder has the sign of the
+dividend. With two `bigint` values, division already truncates (`7n / 2n`
+gives `3n`).
+
+### Assignment and updates
+
+An **assignment** stores a value and produces that value as its result.
+Each row starts with `let n = 3`.
+
+| Expression | What changes? | Result | Final `n` |
+|---|---|---|---|
+| `n = 5` | Assign `5` | `5` | `5` |
+| `n += 2` | Add `2` and store the sum | `5` | `5` |
+| `++n` | Prefix increment | `4` | `4` |
+| `n++` | Postfix increment | `3` | `4` |
+| `--n` | Prefix decrement | `2` | `2` |
+| `n--` | Postfix decrement | `3` | `2` |
+
+The **prefix** form gives us the new value. The **postfix** form
+gives us the old value. Both update the variable.
+
+The other arithmetic assignments are `-=`, `*=`, `/=`, `%=` and `**=`.
+A compound assignment evaluates its target **once**. In
+`items[i++] += 2`, we advance `i` only once.
+
+### Comparison and equality
+
+| Test | Expression | Result |
+|---|---|---|
+| Less than or greater than | `3 < 4`, `3 > 4` | `true`, `false` |
+| Allow equality | `3 <= 3`, `3 >= 3` | `true`, `true` |
+| Strict equality and inequality | `3 === "3"`, `3 !== "3"` | `false`, `true` |
+| Loose equality and inequality | `3 == "3"`, `3 != "3"` | `true`, `false` |
+
+Use **strict equality** (`===`) when the types matter. Loose equality
+(`==`) can convert values before comparing them. For instance,
+`false == 0` and `"" == 0` both give `true`.
+
+**What about `NaN` and signed zero?** `Object.is()` differs from
+`===` in two cases. `Object.is(NaN, NaN)` gives `true` and
+`Object.is(+0, -0)` gives `false`.
+
+**Is a number between two bounds?** Write `0 < n && n < 10`. In
+`0 < n < 10`, the first comparison produces a boolean. The second
+compares either `0` or `1` with `10`, so even `0 < 20 < 10` gives `true`.
+
+### Truthiness and short-circuiting
+
+A value is **falsy** when it converts to `false` in a condition.
+The falsy primitives are `false`, `0`, `-0`, `0n`, `NaN`, `""`, `null`
+and `undefined`. Nonempty strings such as `"false"` and empty arrays
+such as `[]` are **truthy**.
+
+| Operator | Expression | Result |
+|---|---|---|
+| Logical NOT | `!a` | `true` if `a` is falsy, otherwise `false` |
+| Logical AND | `a && b` | `a` if it is falsy, otherwise `b` |
+| Logical OR | `a \|\| b` | `a` if it is truthy, otherwise `b` |
+| Nullish coalescing | `a ?? b` | `b` if `a` is `null` or `undefined`, otherwise `a` |
+| Conditional | `test ? a : b` | `a` if the test is truthy, otherwise `b` |
+
+**Short-circuiting** means we skip an expression once we know the
+result. The conditional operator (`? :`) evaluates only the chosen branch.
+
+```javascript
+const stock = 0;
+
+stock || 10;                   // 10
+stock ?? 10;                   // 0
+stock > 0 && 100 / stock;      // false
+stock > 0 ? "Ready" : "Empty"; // "Empty"
+```
+
+Logical assignments follow the same rule. `a &&= b`, `a ||= b` and
+`a ??= b` write to `a` only when the corresponding operator evaluates
+`b`. Use parentheses when mixing `??` with `&&` or `||`.
+
+### Optional chaining
+
+If the value before `?.` is `null` or `undefined`, the chain stops
+and gives us `undefined`. We can then supply a default with `??`.
+
+```javascript
+const user = { name: "Ada" };
+
+user.address?.city ?? "Unknown"; // "Unknown"
+user.phones?.[0];                // undefined
+user.notify?.();                 // undefined
+```
+
+Each `?.` checks the value immediately before it. An optional call
+still throws a `TypeError` if the value exists and cannot be called.
+
+### Other operators
+
+| Expression | What does it do? |
+|---|---|
+| `typeof x` | Return a [type label](./2-data-types.md) such as `"number"`. |
+| `"id" in book` | Check for an own or inherited property. |
+| `delete book.id` | Attempt to remove the object's own `id` property. |
+| `new Book()` | Call a [constructor](./8-classes.md) to create an instance. |
+| `book instanceof Book` | Usually check for `Book.prototype` in the object's prototype chain. |
+| `void f()` | Call `f` and produce `undefined` if the call succeeds. |
+| `(a, b)` | Evaluate both expressions in order and produce the value of `b`. |
+
+**Bitwise operators** work on individual bits. With `number` operands
+they use 32-bit integers. For example, `5 & 3` gives `1` because
+`101` and `011` share only the rightmost `1`.
+
+| Operation | Expression | Result |
+|---|---|---|
+| AND, OR, exclusive OR | `5 & 3`, `5 \| 3`, `5 ^ 3` | `1`, `7`, `6` |
+| Invert every bit | `~5` | `-6` |
+| Shift left or right | `5 << 1`, `5 >> 1` | `10`, `2` |
+| Shift right and fill with zeros | `-1 >>> 1` | `2147483647` |
+
+All except `~` have assignment forms such as `&=` and `<<=`.
+
+### Precedence and associativity
+
+**Precedence** tells us how expressions group. In `2 + 3 * 4`, the
+multiplication binds more tightly, so we get `14`. Parentheses let us
+change the grouping to `(2 + 3) * 4`, which gives `20`.
+
+| Higher to lower precedence | Operators |
+|---|---|
+| Access, call and construction | `.`, `[]`, `?.`, `()`, `new C()` |
+| Construction without parentheses | `new C` |
+| Postfix updates | `x++`, `x--` |
+| Prefix operators | `++x`, `--x`, `!`, `~`, `+`, `-`, `typeof`, `void`, `delete`, [`await`](./10-asynchronous-code.md) |
+| Exponentiation | `**` |
+| Multiplication, division and remainder | `*`, `/`, `%` |
+| Addition and subtraction | `+`, `-` |
+| Shifts | `<<`, `>>`, `>>>` |
+| Order and membership | `<`, `<=`, `>`, `>=`, `in`, `instanceof` |
+| Equality | `===`, `!==`, `==`, `!=` |
+| Bitwise AND | `&` |
+| Bitwise exclusive OR | `^` |
+| Bitwise OR | `\|` |
+| Logical AND | `&&` |
+| Logical OR and nullish coalescing | `\|\|`, `??` |
+| Conditional, assignment and yield | `? :`, `=`, `+=` and other assignments, [`yield`](./7-collections.md#iterators-and-generators) |
+| Comma | `,` |
+
+**Associativity** breaks ties. Subtraction groups from the left,
+so `8 - 3 - 1` means `(8 - 3) - 1`. Exponentiation and assignment
+group from the right, as in `2 ** (3 ** 2)` and `a = (b = 0)`.
+
+Grouping and evaluation order are separate. In `f() + g() * h()`,
+JavaScript calls `f`, `g` and `h` from left to right, then multiplies
+the last two results before adding the first.
+
+For a negative base, write `(-2) ** 2` (`4`). To negate the result,
+write `-(2 ** 2)` (`-4`). Writing `-2 ** 2` is a syntax error.
+
+---
+
+← [2. Data types](./2-data-types.md) · [Contents](./README.md#contents) · [4. Variables](./4-variables.md) →

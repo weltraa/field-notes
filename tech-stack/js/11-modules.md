@@ -1,0 +1,92 @@
+## Modules
+
+A *module* keeps its own variables and exposes selected names with
+`export`. Another module uses `import` to access them.
+
+### A two-file program
+
+Save both files in the same directory. In Node.js, the `.mjs`
+extension selects the JavaScript module format.
+
+**`shop.mjs`** keeps prices in cents. The function is the *default
+export*. The counter is a *named export*.
+
+```javascript
+export let orders = 0;
+
+export default function subtotal(price, quantity) {
+  orders++;
+  return price * quantity;
+}
+```
+
+**`main.mjs`** starts the program. We choose the local name `total`
+for the default export and import `orders` by its exported name.
+
+```javascript
+import total, { orders } from "./shop.mjs";
+
+console.log(orders);        // 0
+console.log(total(250, 3)); // 750
+console.log(orders);        // 1
+```
+
+Run `node main.mjs`. JavaScript loads and links the modules before
+running their bodies. Here `shop.mjs` runs first, so the counter is
+ready when `main.mjs` reads it.
+
+**Why did `orders` change?** An import is a *live binding*. When
+`shop.mjs` updates the counter, `main.mjs` sees the new value. An
+importer cannot reassign the imported name.
+
+### Import and export forms
+
+A module can have many named exports and at most one default export.
+Each row below is a separate way to use `shop.mjs`.
+
+| What do we need? | Syntax |
+|---|---|
+| Default export | `import total from "./shop.mjs";` |
+| Named export | `import { orders } from "./shop.mjs";` |
+| Local alias | `import { orders as count } from "./shop.mjs";` |
+| All exports under one name | `import * as shop from "./shop.mjs";` |
+| Run the module for its side effects | `import "./shop.mjs";` |
+| Re-export from another module | `export { default as total, orders } from "./shop.mjs";` |
+
+With the namespace form, use `shop.orders` and `shop.default(250, 3)`.
+Importing the same module again in the same environment normally
+reuses the existing instance and its state.
+
+### Loading on demand
+
+A static `import` declaration belongs at the top level of a module.
+The `import()` expression can run inside a function or condition.
+It returns a [promise](./10-asynchronous-code.md#promises) for the
+module's exports.
+
+```javascript
+async function quote(price, quantity) {
+  const { default: total } = await import("./shop.mjs");
+  return total(price, quantity);
+}
+
+console.log(await quote(250, 2)); // 500
+```
+
+### Finding a module
+
+- A relative path such as `"./shop.mjs"` starts at the importing
+  file's directory. Include the file extension in browsers and Node.js.
+- Node.js provides built-in modules such as [`node:readline`](./12-input-and-output.md#reading-lines).
+  A package name such as `"some-package"` usually refers to an installed
+  dependency. Browsers need a mapping to resolve a bare package name.
+- In a browser, serve the files over HTTP and load the entry point with
+  `<script type="module" src="./main.mjs"></script>`.
+
+If a static import points to a missing file or names a missing export,
+the importing module cannot start. Check the path, spelling and braces
+around named imports.
+
+---
+
+← [10. Asynchronous code](./10-asynchronous-code.md) · [Contents](./README.md#contents) · [12. Input and output](./12-input-and-output.md) →

@@ -1,77 +1,138 @@
 ## Program structure
 
-A JavaScript *program* consists of a 
-**sequence of zero or more statements and declarations**. 
-Statements and declarations may span multiple lines, and a single line may 
-contain multiple statements or declarations. The source text may also contain 
-comments, white spaces, and line terminators. 
+A JavaScript program can be as small as one statement. Save this line
+in `hello.mjs` and run `node hello.mjs` from the same directory.
 
-```ebnf
-Script :
-  (Statement | Declaration)*
+```javascript
+console.log("Hello, world!"); // Hello, world!
 ```
 
-- A **statement** represents a unit of execution, such as 
-  **performing an action** or **controlling** the **flow** of execution.
-- A **declaration** introduces bindings into a scope, such as variables, 
-  functions, and classes.
-- An **expression** is **evaluates to a value**.
+### Entry point
 
-### Statements
+The host, such as a browser or Node.js, loads the source. The engine
+checks its syntax before executing it. We can run the file directly
+without a separate build step or a `main()` function.
 
-```ebnf
-Statement :
-    BlockStatement
-  | VariableStatement
-  | EmptyStatement
-  | ExpressionStatement
-  | IfStatement
-  | BreakableStatement
-  | ContinueStatement
-  | BreakStatement
-  | ReturnStatement
-  | WithStatement
-  | LabelledStatement
-  | ThrowStatement
-  | TryStatement
-  | DebuggerStatement
+| Where do we start? | How do we load the file? |
+|---|---|
+| Browser, classic script | `<script src="./hello.js"></script>` |
+| Browser, module | `<script type="module" src="./hello.js"></script>` |
+| Node.js, module | `node hello.mjs` |
 
-BreakableStatement :
-    IterationStatement
-  | SwitchStatement
+A **script** can share global variables with other scripts on the page.
+If one script fails, a later independent script can still run.
+
+A **module** has its own scope. Its dependencies normally run before
+its body. See [Modules](./11-modules.md) for a two-file example.
+
+Modules use **strict mode** automatically. It turns mistakes such as
+assigning to an undeclared variable into errors. To enable it in a
+classic script, put `"use strict";` before the first statement.
+
+### Statements and blocks
+
+A **statement** performs an action or controls which code runs next.
+An **expression** produces a value. A **declaration** introduces a name
+in a scope.
+
+```javascript
+const price = 5;
+const quantity = 2;
+
+if (quantity > 0) {
+  const total = price * quantity;
+  console.log(total); // 10
+}
 ```
 
-### Declarations
+Here, `price * quantity` is an expression, `const total = ...` is a
+declaration and `if` is a statement. The braces group the declaration
+and the call into a **block**. We can use `total` only inside it.
+
+### Reading the grammar
+
+The rules below use simplified *Extended Backus–Naur Form* (EBNF).
+Read `::=` as “can be written as”. Quotes mark literal text, `|`
+separates alternatives, `[ ]` marks an optional part and `{ }` means
+zero or more repetitions.
 
 ```ebnf
-Declaration :
-    HoistableDeclaration
-  | ClassDeclaration
-  | LexicalDeclaration
-
-HoistableDeclaration :
-    FunctionDeclaration
-  | GeneratorDeclaration
+Script ::= { Statement | Declaration }
+Block  ::= "{" { Statement | Declaration } "}"
 ```
+
+#### Statements
+
+```ebnf
+Statement ::= Block
+            | VariableStatement
+            | EmptyStatement
+            | ExpressionStatement
+            | IfStatement
+            | BreakableStatement
+            | ContinueStatement
+            | BreakStatement
+            | ReturnStatement
+            | WithStatement
+            | LabelledStatement
+            | ThrowStatement
+            | TryStatement
+            | DebuggerStatement
+
+BreakableStatement ::= IterationStatement | SwitchStatement
+```
+
+A lone `;` is an empty statement. In `if (ready);` the semicolon
+is the entire body. The next statement runs regardless of `ready`.
+The legacy `with` statement is forbidden in strict mode.
+
+#### Declarations
+
+```ebnf
+Declaration ::= HoistableDeclaration
+              | ClassDeclaration
+              | LexicalDeclaration
+
+HoistableDeclaration ::= FunctionDeclaration
+                       | GeneratorDeclaration
+                       | AsyncFunctionDeclaration
+                       | AsyncGeneratorDeclaration
+```
+
+We use `let` and `const` in lexical declarations. A `var` declaration
+appears under `VariableStatement` in the grammar. All three introduce
+[variables](./4-variables.md).
 
 ### Comments
 
-A **comment** is a piece of text that is part of a program but 
-**are discarded**.
+```javascript
+// A single-line comment ends at the next line break.
 
-#### Single-line comments
+/* A multi-line comment
+   ends at the first closing delimiter. */
+```
 
-Consists of **all code points** from the `//` marker to the end of the line.
+Block comments cannot nest. Line breaks still matter when the parser
+ignores a comment, including line breaks inside `/* ... */`.
 
-The *LineTerminator* is **not** part of the single-line comment; it is 
-recognized separately by the lexical grammar and preserved for syntactic 
-analysis. Therefore, single-line comments do not affect 
-**automatic semicolon insertion**.
+### Automatic semicolon insertion
 
-#### Multi-line comments
+A line break can end a statement, but it can also continue one.
+In particular, keep the value on the same line as `return`.
 
-If a *MultiLineComment* contains a line terminator code point, then the entire 
-comment is considered to be a *LineTerminator* for purposes of parsing by the 
-syntactic grammar.
+```javascript
+function label() {
+  return
+    "ready";
+}
 
-**Multi-line comments cannot nest**.
+label(); // undefined
+```
+
+JavaScript reads the first line as `return;`. To return a long
+expression, open a parenthesis on the same line as `return` and
+close it after the expression.
+
+---
+
+[Contents](./README.md#contents) · [2. Data types](./2-data-types.md) →

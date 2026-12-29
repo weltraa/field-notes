@@ -4,7 +4,7 @@ JavaScript has **seven primitive types** and **one non-primitive type**.
 
 | Category | Types |
 |---|---|
-| Primitive | `undefined`, `null`, `boolean`, `number`, `bigint`, `string`, `symbol` |
+| Primitive | [`undefined` and `null`](#the-undefined-and-null-types), [`boolean`](#the-boolean-type), [`number`](#the-number-type), [`bigint`](#the-bigint-type), [`string`](#the-string-type), [`symbol`](#the-symbol-type) |
 | Non-primitive | [`object`](#the-object-type) |
 
 ES6 defined six primitive types. ECMAScript 2020 added `bigint`, which
@@ -19,23 +19,40 @@ Two results of `typeof` can be misleading. For historical reasons,
 For a function, `typeof` returns `"function"`. A function is an object
 we can call.
 
-<!--
-  TODOs:
-    - Internal representation of `undefined` and `boolean`
--->
-
 ### The `undefined` and `null` types
 
-Although both values represent forms of absence, there is an important 
-**semantic distinction** between them. The distinction is between 
-**not knowing whether something exists** (`undefined`) and 
-**knowing that something does not exist** (`null`).
+Each type has a single value. Reading a missing property gives us
+`undefined`. We often use `null` to say explicitly that something
+is absent.
 
-Any variable that has not been asigned a value has the value `undefined`.
+```javascript
+const user = { manager: null };
+
+user.manager;         // null
+user.nickname;        // undefined
+"manager" in user;    // true
+"nickname" in user;   // false
+```
+
+A property can also hold `undefined` explicitly. To check whether
+the key exists, use `in` or `Object.hasOwn(user, "nickname")` for
+own properties only.
 
 ### The `boolean` type
 
-Represents a **logical entity** having two values, called `true` and `false`.
+A *boolean* has two possible values, `true` and `false`. Comparisons
+produce booleans. `Boolean(value)` shows how a condition will treat
+the value.
+
+```javascript
+3 < 5;            // true
+Boolean("");      // false
+Boolean("false"); // true
+```
+
+See [truthiness](./3-expressions.md#truthiness-and-short-circuiting)
+for the values that count as false. JavaScript leaves the physical
+storage of booleans, `null` and `undefined` to the engine.
 
 ### The `number` type
 
@@ -97,12 +114,30 @@ Infinity;    // Global identifier for positive infinity (+∞)
 
 #### Operations and conversions
 
-- Arithmetic: `+`, `-`, `*`, `/`, `%`, `**`.
-- Comparison: `===`, `!==`, `<`, `>`, `<=`, `>=`.
-- Conversion: `Number()`, `parseInt()`, `parseFloat()`.
-- Validation: `Number.isNaN()`, `Number.isFinite()`,
-  `Number.isInteger()`, `Number.isSafeInteger()`.
-- Formatting: `toFixed()`, `toPrecision()`, `toString()`.
+Integers and fractions such as `3` and `3.5` both have type `number`.
+See [arithmetic](./3-expressions.md#arithmetic) for division and
+truncation.
+
+| What do we need? | Expression | Result |
+|---|---|---|
+| Convert the entire string | `Number("12.5")` | `12.5` |
+| Reject trailing text | `Number("12px")` | `NaN` |
+| Read a leading integer in base 10 | `parseInt("12px", 10)` | `12` |
+| Read a leading decimal number | `parseFloat("12.5kg")` | `12.5` |
+| Test for a finite number | `Number.isFinite("12")` | `false` |
+| Test for an integer | `Number.isInteger(3.0)` | `true` |
+| Test for a safe integer | `Number.isSafeInteger(2 ** 53)` | `false` |
+| Keep two decimal places | `(2.5).toFixed(2)` | `"2.50"` |
+| Keep three significant digits | `(12.34).toPrecision(3)` | `"12.3"` |
+| Write in base 16 | `(255).toString(16)` | `"ff"` |
+
+The last three methods return **strings**. Format the result when
+we display it, after the calculation.
+
+```javascript
+const total = 3 * 2.5;
+console.log(`Total: $${total.toFixed(2)}`); // Total: $7.50
+```
 
 #### Pitfalls
 
@@ -111,21 +146,56 @@ Although `+0` and `-0` compare equal, `1 / +0` gives `Infinity` while
 is itself a value of the `number` type.
 
 ```javascript
-0.1 + 0.2           // 0.30000000000000004
-NaN === NaN         // false
-0 / 0               // NaN
-1 / 0               // Infinity
-1 / -0              // -Infinity
-Number("")          // 0
-Number(undefined)   // NaN
-2 ** 53 === 2 ** 53 + 1 // true
+0.1 + 0.2;               // 0.30000000000000004
+NaN === NaN;             // false
+Number.isNaN(NaN);       // true
+Number("");              // 0
+Number(undefined);       // NaN
+2 ** 53 === 2 ** 53 + 1; // true
 ```
 
-- Use `BigInt` for exact integers beyond the safe range.
-- Use `Number.isNaN()` to detect NaN.
-- Use `Math.trunc()` instead of `x | 0` for truncation.
-- Avoid exact equality for approximate floating-point
-  calculations when rounding errors are relevant.
+Many decimal fractions need rounding in binary. When comparing
+measurements, choose a tolerance that makes sense for their scale
+and precision.
+
+### The `bigint` type
+
+Use `bigint` for **exact integers** that can exceed the safe range
+of `number`.
+
+#### Values and limits
+
+Both positive and negative integers are allowed. There is no fixed
+bit width. The engine and available memory limit the size in practice.
+
+#### Literals
+
+Append `n` to an integer literal or pass a string to `BigInt()`.
+
+```javascript
+const id = 9007199254740993n;
+BigInt("9007199254740993") === id; // true
+BigInt(9007199254740993) === id;   // false
+```
+
+In the last line, the `number` literal has already lost precision
+by the time `BigInt()` receives it.
+
+#### Operations and conversions
+
+| Expression | Result |
+|---|---|
+| `id + 1n` | `9007199254740994n` |
+| `-7n / 2n` | `-3n` |
+| `String(id)` | `"9007199254740993"` |
+| `Number(id)` | `9007199254740992` |
+| `1n === 1` | `false` |
+
+#### Pitfalls
+
+Division discards the fractional part. Dividing by `0n` throws a
+`RangeError`. Mixing numeric types in arithmetic, as in `1n + 1`,
+throws a `TypeError`. Convert both operands to the same type first.
 
 ### The `string` type
 
@@ -144,8 +214,20 @@ code units**. Each *code unit* is an unsigned 16-bit integer.
 
 A JavaScript engine may impose a lower limit.
 
-Strings are **immutable**. If we convert `"café"` to uppercase, we get
-a new string. The original still reads `"café"`.
+JavaScript uses strings even for a single character. The length tells
+us where the text ends. A zero code unit can occur inside it, so
+`"a\0b".length` is `3`.
+
+Strings are **immutable**. Assigning a string to another variable
+copies the value. Changing one variable leaves the other alone.
+
+```javascript
+const original = "café";
+let copy = original;
+copy = copy.toUpperCase();
+copy;     // "CAFÉ"
+original; // "café"
+```
 
 #### Literals
 
@@ -480,10 +562,10 @@ const alarm = Object.create(timer);
 
 alarm.minutes;                   // 2
 "seconds" in alarm;              // true
-alarm.hasOwnProperty("seconds"); // false
+Object.hasOwn(alarm, "seconds"); // false
 
 alarm.minutes = 3;
-alarm.hasOwnProperty("seconds"); // true
+Object.hasOwn(alarm, "seconds"); // true
 alarm.seconds;                   // 180
 timer.seconds;                   // 120
 ```
@@ -509,3 +591,7 @@ times.length;     // 2
 
 JavaScript converts the numeric key `1` to the string `"1"`. Both
 expressions access the same property. The key `"01"` is distinct.
+
+---
+
+← [1. Program structure](./1-program-structure.md) · [Contents](./README.md#contents) · [3. Expressions and operators](./3-expressions.md) →

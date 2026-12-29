@@ -1,4 +1,4 @@
-## Control Flow
+## Control flow
 
 **Control flow** is the order in which
 [statements](./1-program-structure.md#statements) run.
@@ -11,31 +11,14 @@
 | Leave a loop or a `switch` | [`BreakStatement`](#break-keyword) | `break` |
 | Skip the rest of an iteration | [`ContinueStatement`](#continue-keyword) | `continue` |
 | Leave a function | [`ReturnStatement`](#return-keyword) | `return` |
-
-Loops and `switch` share a grammar rule because an unlabelled `break`
-can end either one.
-
-```ebnf
-BreakableStatement ::= IterationStatement | SwitchStatement
-```
+| Signal or handle an error | [`ThrowStatement`, `TryStatement`](./9-errors.md) | `throw`, `try`, `catch`, `finally` |
 
 ### `if`, `else` keywords
 
-Conditional execution is implemented through the `if` statement, which allows 
-different statements to be executed **depending on the truthiness** of an 
-expression.
-
-- `if`
-  - Its associated statement is **executed if** the **condition evaluates to** a
-    **truthy** value.
-- `else if`
-  - Allows an **additional condition to be evaluated** when the **preceding**
-    **condition evaluates to** a **falsy** value.
-  - `else if` is not a distinct grammatical construct; it is simply an `if` 
-    statement used as the body of an `else` clause.
-- `else`
-  - Introduces an **optional alternative branch** that runs when the
-    condition of its associated `if` evaluates to a **falsy** value.
+An `if` chain runs the **first branch** whose condition is
+[truthy](./3-expressions.md#truthiness-and-short-circuiting).
+Each `else if` tests another condition only if the previous ones
+failed. An optional `else` handles everything left over.
 
 #### Syntax
 
@@ -227,10 +210,24 @@ for (const n of [1, 2, 3]) {
 }
 ```
 
-### Labels
+### Nested loops and labels
 
-A `LabelledStatement` gives a statement a name. In `outer: for (...)`,
-the label is `outer`.
+In nested loops, a plain `break` exits only the inner loop. Suppose
+we want to stop searching an entire grid as soon as we find a match.
+A *label* lets us name the outer loop.
+
+```javascript
+const grid = [[4, 8], [6, 8]];
+
+outer: for (const [row, cells] of grid.entries()) {
+  for (const [column, value] of cells.entries()) {
+    if (value === 8) {
+      console.log(row, column); // 0 1
+      break outer;
+    }
+  }
+}
+```
 
 - `break outer;` exits the enclosing statement labelled `outer`.
 - `continue outer;` skips to the next iteration of the loop labelled
@@ -242,7 +239,7 @@ Keep the label on the same line as `break` or `continue`.
 
 A `return` statement **ends the current function** and sends a value
 back to its caller. Inside a loop, it exits the whole function.
-A bare `return;` gives the caller `undefined`.
+In an ordinary function, a bare `return;` gives the caller `undefined`.
 
 #### Syntax
 
@@ -261,3 +258,7 @@ function firstEven(numbers) {
 console.log(firstEven([1, 2, 4])); // 2
 console.log(firstEven([1, 3, 5])); // undefined
 ```
+
+---
+
+← [4. Variables](./4-variables.md) · [Contents](./README.md#contents) · [6. Functions](./6-functions.md) →
