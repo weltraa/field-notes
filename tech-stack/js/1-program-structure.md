@@ -30,6 +30,19 @@ Modules use **strict mode** automatically. It turns mistakes such as
 assigning to an undeclared variable into errors. To enable it in a
 classic script, put `"use strict";` before the first statement.
 
+<details>
+<summary><strong>Under the hood</strong> · Who compiles our JavaScript?</summary>
+
+When we run `node hello.mjs`, Node's JavaScript engine, V8, handles
+compilation for us. It can translate a function into *bytecode*, a
+set of instructions its interpreter can execute.
+
+If we call the function often, V8 can use what it has learned about
+the inputs to generate faster machine code. Other engines can take
+different routes to the same result. See [how V8 runs code](https://v8.dev/blog/maglev).
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Statements and blocks

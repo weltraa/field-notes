@@ -77,6 +77,47 @@ Object.getPrototypeOf(game) === Timer.prototype; // true
 The `#` is part of the private name. Writing `game.#seconds` outside
 the class is a `SyntaxError`. Use `game.read()` to get the time.
 
+<details>
+<summary><strong>Under the hood</strong> · Is <code>class</code> syntactic sugar?</summary>
+
+For sharing methods, yes. *Syntactic sugar* means a simpler way to
+express the same idea. Here is the older pattern with a constructor
+function and one shared `tick` method.
+
+```javascript
+function SimpleTimer(seconds) {
+  this.seconds = seconds;
+}
+
+SimpleTimer.prototype.tick = function () {
+  this.seconds++;
+};
+
+const watch = new SimpleTimer(10);
+watch.tick();
+watch.seconds;                             // 11
+watch.tick === SimpleTimer.prototype.tick; // true
+```
+
+`new` links `watch` to `SimpleTimer.prototype`. When we call
+`watch.tick()`, JavaScript finds `tick` there and uses `watch` as
+`this`. Our `Timer` class uses the same lookup.
+
+[Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
+also add rules. For example, class methods are **non-enumerable**.
+We can see the difference by listing the keys on each prototype.
+
+```javascript
+Object.keys(SimpleTimer.prototype); // ["tick"]
+Object.keys(Timer.prototype);       // []
+```
+
+Class bodies also run in strict mode, and calling `Timer` without
+`new` throws. In `SimpleTimer`, `seconds` is public. The original
+`#seconds` is private.
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Inheritance
@@ -109,6 +150,27 @@ tea instanceof Timer;      // true
   default one forwards the arguments to the base class.
 - `super.read()` calls the base method with `tea` as `this`. That method
   can read `#seconds` because we defined it inside `Timer`.
+
+<details>
+<summary><strong>Under the hood</strong> · How does a subclass inherit a static method?</summary>
+
+`extends` sets up two [prototype chains](./2-data-types.md#the-object-type).
+One lets `tea` find instance methods such as `tick`. The other lets
+`NamedTimer` find static methods such as `fromMinutes`.
+
+```javascript
+Object.getPrototypeOf(NamedTimer.prototype) === Timer.prototype; // true
+Object.getPrototypeOf(NamedTimer) === Timer;                     // true
+
+const minute = NamedTimer.fromMinutes(1);
+minute instanceof Timer;      // true
+minute instanceof NamedTimer; // false
+```
+
+Why a plain `Timer`? We inherited the method exactly as written,
+including its `return new Timer(...)`.
+
+</details>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

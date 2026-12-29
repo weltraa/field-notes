@@ -280,6 +280,24 @@ For these examples, let `word` be the string `"café"`.
 | Convert to a string | `String(42)` | `"42"` |
 | Convert to a number | `Number("42")` | `42` |
 
+<details>
+<summary><strong>Under the hood</strong> · How can a primitive string have methods?</summary>
+
+When we write `"café".toUpperCase()`, JavaScript looks up the
+method as if it had temporarily wrapped the string in an object.
+This is called *boxing*. The method lives on `String.prototype`,
+so strings can share it.
+
+```javascript
+"café".toUpperCase === String.prototype.toUpperCase; // true
+typeof "café";                                      // "string"
+```
+
+An engine can skip creating the temporary object as long as we
+observe the same behavior.
+
+</details>
+
 #### Pitfalls
 
 **Are we working with text or numbers?** When we add a number to a

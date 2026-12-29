@@ -67,6 +67,30 @@ try {
 
 We can use `try` with `catch`, `finally` or both.
 
+<details>
+<summary><strong>Under the hood</strong> · Does <code>finally</code> run before or after the return value is chosen?</summary>
+
+JavaScript evaluates the expression after `return`, keeps the result
+and runs `finally` before handing that result to the caller.
+
+```javascript
+function readStatus() {
+  let status = "open";
+  try {
+    return status;
+  } finally {
+    status = "closed";
+  }
+}
+
+readStatus(); // "open"
+```
+
+Reassigning `status` leaves the chosen string alone. A second `return`
+inside `finally` would replace the pending return value.
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Pitfalls

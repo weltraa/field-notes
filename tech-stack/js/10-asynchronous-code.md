@@ -112,6 +112,23 @@ console.log(await report("milk")); // "Unknown item"
 Here `catch` returns a message, so both calls fulfill. An uncaught
 error would reject the promise.
 
+<details>
+<summary><strong>Under the hood</strong> · Can removing <code>await</code> change which function catches an error?</summary>
+
+Yes. Try replacing the entire body of `report`'s `try` block with
+one of these lines.
+
+- `return getStock(item);` leaves the `try` block as soon as
+  `getStock` returns a promise. A later rejection reaches the caller.
+- `return await getStock(item);` pauses inside `try`. If the promise
+  rejects, execution resumes by throwing at the `await`, where the
+  local `catch` can handle it.
+
+With `"milk"`, the first version rejects the promise returned by
+`report`. The second fulfills it with the message `"Unknown item"`.
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### One at a time or together?

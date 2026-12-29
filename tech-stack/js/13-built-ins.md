@@ -29,6 +29,29 @@ To go from pairs back to an object, use `Object.fromEntries(pairs)` <sup>ES2019<
 This also works with a [map](./7-collections.md#maps-and-sets) whose
 keys are strings or symbols.
 
+<details>
+<summary><strong>Under the hood</strong> · What happens to a getter when we spread an object?</summary>
+
+For each key it copies, spread reads the value and creates a data
+property on the new object. If the property has a
+[getter](./2-data-types.md#the-object-type), that read runs it once.
+
+```javascript
+const pair = {
+  price: 5,
+  get total() { return 2 * this.price; }
+};
+
+const sale = { ...pair, price: 4 };
+sale.price; // 4
+sale.total; // 10
+```
+
+The getter runs on `pair` while its price is `5`. The later `price: 4`
+changes the price in `sale`, whose `total` already holds the number `10`.
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### JSON

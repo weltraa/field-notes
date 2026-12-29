@@ -154,6 +154,28 @@ for (let i = 0; i < 3; i++) {
 }
 ```
 
+<details>
+<summary><strong>Under the hood</strong> · What does a function remember after the loop ends?</summary>
+
+A `for` loop with `let` gives each iteration its own binding for `index`.
+We can see the difference by saving functions and calling them later.
+
+```javascript
+const readers = [];
+
+for (let index = 0; index < 3; index++) {
+  readers.push(() => index);
+}
+
+readers.map(read => read()); // [0, 1, 2]
+```
+
+Change `let` to `var` and we get `[3, 3, 3]`. All three
+[closures](./6-functions.md#closures) now read the same variable
+after the loop has finished.
+
+</details>
+
 ##### `for...in` and `for...of`
 
 Use `for...in` to visit **property names** and `for...of` <sup>ES6</sup> to visit

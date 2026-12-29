@@ -178,6 +178,27 @@ cartTotal(3);                // 15
 - An arrow function <sup>ES6</sup> uses `this` from the surrounding scope. Use method syntax
   when we want `this` to refer to the object making the call.
 
+<details>
+<summary><strong>Under the hood</strong> · How can the same function give us two different totals?</summary>
+
+Reading `cart.total` gives us a function. Calling `cart.total(3)`
+also tells JavaScript which object to use as `this`. Watch what
+happens when a second cart uses the same function.
+
+```javascript
+const sale = { price: 2, total: cart.total };
+
+sale.total === cart.total; // true
+cart.total(3);             // 15
+sale.total(3);             // 6
+```
+
+For this method, `sale.total(3)` has the same effect as
+`cart.total.call(sale, 3)`. The call supplies the cart whose
+price we read.
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---

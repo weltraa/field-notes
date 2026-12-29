@@ -138,6 +138,19 @@ const price = 5;
 }
 ```
 
+<details>
+<summary><strong>Under the hood</strong> · Why does the first lookup fail when an outer <code>price</code> exists?</summary>
+
+JavaScript sets up the inner `price` as soon as we enter the block.
+A lookup stops at the **first matching name**, even while that
+binding is still uninitialized.
+
+Uncomment the first `console.log(price)` and we get a `ReferenceError`.
+Now remove `const price = 8;`. Both calls reach the outer `price` and
+print `5`.
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Destructuring

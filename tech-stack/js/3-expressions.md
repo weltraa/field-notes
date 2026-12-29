@@ -61,6 +61,27 @@ Exponentiation also has an assignment form, `**=` <sup>ES2016</sup>.
 A compound assignment evaluates its target **once**. In
 `items[i++] += 2`, we advance `i` only once.
 
+<details>
+<summary><strong>Under the hood</strong> · Why can expanding <code>+=</code> change the answer?</summary>
+
+JavaScript first works out **where to write**. It reads the value
+at that location, adds `2` and writes the result back there.
+
+```javascript
+const items = [10, 20];
+let i = 0;
+
+items[i++] += 2;
+items; // [12, 20]
+i;     // 1
+```
+
+Starting over with the same inputs, `items[i++] = items[i++] + 2`
+chooses index `0` for the write and index `1` for the read.
+We end up with `[22, 20]` and `i` equal to `2`.
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Comparison and equality

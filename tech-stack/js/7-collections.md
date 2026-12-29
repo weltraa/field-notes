@@ -125,6 +125,27 @@ slots[1];     // undefined
 starts with three holes. To fill each position as we create the array,
 use `Array.from({ length: 3 }, (_, i) => i + 1)` <sup>ES6</sup> to get `[1, 2, 3]`.
 
+<details>
+<summary><strong>Under the hood</strong> · Why can copying an array make a missing element appear?</summary>
+
+`map()` checks whether each index exists before calling the callback.
+The array iterator reads every position. Here, reading the hole
+gives us `undefined`. Spread stores each value it receives.
+
+```javascript
+const seats = [, "Ada"];
+const copy = [...seats];
+
+0 in seats; // false
+0 in copy;  // true
+copy[0];    // undefined
+```
+
+Now `copy.map(...)` visits both positions. `seats.map(...)` visits
+only the second.
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Maps and sets

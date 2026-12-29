@@ -61,6 +61,29 @@ With the namespace form, use `shop.orders` and `shop.default(250, 3)`.
 Importing the same module again in the same environment normally
 reuses the existing instance and its state.
 
+<details>
+<summary><strong>Under the hood</strong> · Is a named import a form of destructuring?</summary>
+
+Try adding this to the end of `main.mjs`, where the named import
+`orders` already reads `1`.
+
+```javascript
+import * as shop from "./shop.mjs";
+
+const { orders: before } = shop;
+total(250, 1);
+
+before;      // 1
+orders;      // 2
+shop.orders; // 2
+```
+
+[Destructuring](./4-variables.md#destructuring) reads the current
+number once. The named import `orders` and the property `shop.orders`
+both read the counter that `shop.mjs` keeps updating.
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Loading on demand

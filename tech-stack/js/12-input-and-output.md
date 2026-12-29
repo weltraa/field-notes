@@ -56,6 +56,21 @@ printf ''         | node count.mjs  # 0
 
 The emoji counts once. The newline also counts once when present.
 
+<details>
+<summary><strong>Under the hood</strong> · What if a chunk ends halfway through an emoji?</summary>
+
+The UTF-8 bytes for `😀` are `F0 9F 98 80`. Suppose the first read
+ends with `F0 9F`. Node's [decoder](https://nodejs.org/api/string_decoder.html)
+keeps those two bytes until `98 80` arrives. It can then deliver
+the complete character.
+
+That same emoji takes **four bytes** in the input, **two UTF-16 code
+units** in the [string](./2-data-types.md#the-string-type) and **one
+iteration** of `for...of`. This explains why adding `chunk.length`
+would give us a different count.
+
+</details>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Reading lines
