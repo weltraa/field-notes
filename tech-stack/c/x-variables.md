@@ -104,39 +104,45 @@ The two uses of `=` in the first example serve different purposes.
 
 #### Scope
 
+<!-- TODO: 4th row requires better explanation! -->
 | Scope | Where the name is available |
 |---|---|
 | File | From its declaration to the end of the translation unit, unless hidden. |
-| Block | Within the enclosing block. Parameters of a function definition also have block scope. |
+| Block | A block groups code inside braces (`{ ... }`), as in a function body. A local name is visible from its declaration to the end of its block, unless hidden. Parameters are visible throughout the function body. |
 | Function prototype | Parameter names last only until the end of the function declarator. |
-| Function | A label for `goto` is visible throughout its function, even before the label. |
+| Function | Only labels have this scope. A label like `done:` marks a statement. Within the same function, `goto done;` can jump to that statement even if the label appears later. |
 
-A local name can hide another name in an enclosing scope. This is
-called *shadowing*. The outer object keeps its value.
+A nested block can use variables from the surrounding block.
+**What happens if both blocks declare `price`?**
 
 ```c
 #include <stdio.h>
 
 int main(void) {
   int price = 250;
+  printf("%d\n", price);    /* => 250 */
 
   {
     int price = 180;
     printf("%d\n", price);  /* => 180 */
   }
 
-  printf("%d\n", price);      /* => 250 */
+  printf("%d\n", price);    /* => 250 */
   return 0;
 }
 ```
 
-<!-- TODO: way too esoteric! -->
-A local variable's name becomes visible just after its declarator,
-**before** its initializer. In the example, `int price = price;`
-inside the inner block would try to read the new variable's own
-indeterminate value. Choose different names when you need both.
-Try `gcc -std=c89 -Wshadow -fsyntax-only names.c` to see where
-the inner declaration hides the outer one.
+The inner declaration creates a second variable. From that declaration
+to the closing `}` of the nested block, the name `price` refers to the
+inner variable. This is called *shadowing*. After the block ends,
+`price` refers to the outer variable again. It still holds `250`.
+
+> [!NOTE]
+> With `-Wshadow`, GCC warns when a new declaration hides a name
+> that was already visible. The warning points to the new declaration
+> and a note shows the one it hides. C allows shadowing, but the
+> warning can help you catch accidental reads or writes to the wrong
+> variable.
 
 #### Linkage
 
