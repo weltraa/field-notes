@@ -154,20 +154,21 @@ inner variable. This is called *shadowing*. After the block ends,
 | Static | A file-scope object or a local declared `static` | For the whole execution of the program. |
 | Allocated | An object created by `malloc` | Until deallocated, usually with [`free`](./x-dynamic-memory-management.md). |
 
+##### Automatic storage
 
-An automatic [variable length array](./10-arrays.md) <sup>C99</sup>
-starts its lifetime when execution reaches its declaration. It
-lasts until execution leaves the scope of that declaration.
+Inside a block, `int count = 0;` and `auto int count = 0;` mean the
+same thing. Each time we enter the block, we get a new `count`.
 
-Never return the address of an ordinary automatic local variable.
-Once the call ends, that object is gone. Returning a copy of its
-value, as in `return count;`, is fine.
+`return count;` gives the caller a copy of the value. Never return
+`&count` because `count` ceases to exist when we leave the block.
 
-The keyword `auto` makes the usual local storage duration explicit.
-`register` suggests fast access for a local variable or parameter.
-The compiler can ignore the suggestion, but C still forbids applying
-`&` to a variable declared `register`.
+`register` suggests faster access to a local variable or parameter
+without changing its lifetime. Even if the compiler ignores the
+hint, C forbids taking the address of a `register` variable with `&`.
 
+An automatic **variable length array** <sup>C99</sup> can begin its
+lifetime partway through a block. Its lifetime starts when execution
+reaches its declaration and ends when execution leaves its scope.
 
 ##### `static` keyword
 
@@ -191,7 +192,6 @@ int main(void){
 - On `next_ticket`, `static` gives the function name internal linkage.
 - On `count`, `static` gives the object static storage duration.
   Its name still has block scope and no linkage.
-
 
 ---
 
