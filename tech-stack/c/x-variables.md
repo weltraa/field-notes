@@ -154,6 +154,47 @@ A *translation* unit is the complete piece of source code that the compiler proc
 | Internal | `static int orders;` at file scope | Only this translation unit can refer to it by that name. |
 | None | `int orders;` inside a block | This declaration introduces its own local object. |
 
+##### Sharing a variable with `extern`
+
+To share a variable across translation units, **declare** it with
+`extern` in a header and **define** it in exactly one source file.
+
+**`orders.h`**
+
+```c
+extern int orders;
+void add_order(void);
+```
+
+**`orders.c`**
+
+```c
+#include "orders.h"
+
+int orders = 0;
+
+void add_order(void) {
+  orders = orders + 1;
+}
+```
+
+**`main.c`**
+
+```c
+#include <stdio.h>
+#include "orders.h"
+
+int main(void) {
+  add_order();
+  printf("%d\n", orders);  /* => 1 */
+  return 0;
+}
+```
+
+> [!NOTE]
+> If `static int orders;` appears earlier at file scope and is still
+> visible, `extern int orders;` preserves its **internal linkage**.
+
 ##### Internal linkage with `static`
 
 At file scope, `static` gives a function or variable name **internal linkage**. 
@@ -223,13 +264,6 @@ C initializes `count` to `0` **once**. The first call leaves it at
 ---
 
 <!-- PRIORITY:
-  - `extern` keyword 
-    To share a counter, put `extern int orders;` in a
-    [header](./22-header-files-and-modular-programming.md) and exactly
-    one definition, such as `int orders = 0;`, in a source file.
-    A visible earlier declaration can give an `extern` declaration
-    internal linkage.
-
   - Identifier details:
     - <sup>C89</sup> An implementation may use just the first
       six characters and ignore case. `basket_add` and `basket_get`
