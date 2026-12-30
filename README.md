@@ -26,6 +26,12 @@
         C89 &amp; C99
       </a>
     </li>
+    <li>
+      <a href='./tech-stack/js/'>
+        <img src='assets/logos/JS.svg' alt='' width='16'>
+        JavaScript
+      </a>
+    </li>
   </ol>
 </details>
 
