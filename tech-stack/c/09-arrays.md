@@ -202,3 +202,7 @@ Both dimensions must be positive. The caller must supply at least
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [08. Functions](./08-functions.md) ·
+[Contents](./README.md#contents) ·
+[10. Pointers](./10-pointers.md) →

@@ -108,3 +108,7 @@ reads the argument values at runtime.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [02. Compilation and linking](./02-compilation-and-linking.md) ·
+[Contents](./README.md#contents) ·
+[04. Data types](./04-data-types.md) →

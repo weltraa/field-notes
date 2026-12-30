@@ -55,7 +55,7 @@ The spelling of a constant helps determine its type.
     <tr>
       <td><code>"A"</code></td>
       <td>
-        A <a href='./11-strings.md'>string literal</a> containing
+        A <a href='./11-characters-and-strings.md'>string literal</a> containing
         <code>'A'</code> and a terminating zero
       </td>
     </tr>
@@ -335,3 +335,7 @@ which value the expression produces.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [05. Variables](./05-variables.md) ·
+[Contents](./README.md#contents) ·
+[07. Control flow](./07-control-flow.md) →

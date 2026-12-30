@@ -121,3 +121,9 @@ Use `0` or `EXIT_SUCCESS` for success and `EXIT_FAILURE` for failure.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [18. Standard input and output](./18-standard-input-and-output.md) ·
+[Contents](./README.md#contents) ·
+[20. Undefined behavior and portability][next] →
+
+[next]: ./20-undefined-behavior-and-portability.md

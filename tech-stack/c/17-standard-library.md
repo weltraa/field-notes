@@ -196,7 +196,7 @@ library. The last three entered the standard between the two editions.
 </table>
 
 Familiar headers grew too. Look for
-[`snprintf`](./18-std-input-and-output.md#formatting-into-a-buffer)
+[`snprintf`](./18-standard-input-and-output.md#formatting-into-a-buffer)
 in `<stdio.h>`, [`va_copy`](./08-functions.md#forwarding-and-copying-arguments)
 in `<stdarg.h>`, `strtof` and `strtoll` in `<stdlib.h>`, and `round`,
 `isfinite` and `isnan` in `<math.h>`.
@@ -204,3 +204,7 @@ in `<stdarg.h>`, `strtof` and `strtoll` in `<stdlib.h>`, and `round`,
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [16. Typedef](./16-typedef.md) ·
+[Contents](./README.md#contents) ·
+[18. Standard input and output](./18-standard-input-and-output.md) →

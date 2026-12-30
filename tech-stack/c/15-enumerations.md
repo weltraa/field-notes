@@ -70,3 +70,7 @@ The same counting technique fails when the values have gaps.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [14. Unions](./14-unions.md) ·
+[Contents](./README.md#contents) ·
+[16. Typedef](./16-typedef.md) →

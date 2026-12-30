@@ -145,3 +145,7 @@ For a file format with fixed bit positions, use
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [12. Dynamic memory management](./12-dynamic-memory-management.md) ·
+[Contents](./README.md#contents) ·
+[14. Unions](./14-unions.md) →

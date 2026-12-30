@@ -233,3 +233,7 @@ conventions and object layout.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [01. Program structure](./01-program-structure.md) ·
+[Contents](./README.md#contents) ·
+[03. Preprocessor and macros](./03-preprocessor-and-macros.md) →

@@ -201,30 +201,37 @@ but still require rounding.
   </tbody>
 </table>
 
-<!-- TODO: may require further explanation -->
-- `DBL_MIN` is the smallest **positive normalized** `double`,
-  not the most negative value, which is `-DBL_MAX`. Some
-  implementations also support subnormal values, allowing
-  numbers closer to zero at the cost of precision.
-- `DBL_EPSILON` is the distance between `1.0` and the next
-  larger representable `double`. This distance is not constant
-  throughout the range. For example, in a hypothetical decimal
-  floating-point system with three significant digits, the
-  distance between `1.00` and `1.01` is `0.01`, while the
-  distance between `10.0` and `10.1` is `0.1`.
+- `DBL_MIN` is the smallest **positive normalized** `double`.
+  Systems with subnormal numbers can represent values even closer
+  to zero with fewer significant digits. The most negative finite
+  `double` is `-DBL_MAX`.
+- `DBL_EPSILON` is the gap between `1.0` and the next larger
+  representable `double`. The gap changes with magnitude. In a
+  decimal system with three significant digits, the step from
+  `1.00` to `1.01` is `0.01`, while the step from `10.0` to `10.1`
+  is `0.1`.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ### Boolean type <sup>C99</sup>
 
 The header `<stdbool.h>` supplies `bool`, `true` and `false`.
-The underlying type is `_Bool`. Converting a
-scalar value to it gives `0` if the value compares equal to zero
-and `1` otherwise.
+The underlying type is `_Bool`. Converting a scalar value to it gives
+`0` if the value compares equal to zero and `1` otherwise.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
-<!-- TODO: Complex numbers (C99) -->
+### Complex numbers <sup>C99</sup>
+
+A complex number has a **real part** and an **imaginary part**.
+C provides `float _Complex`, `double _Complex` and `long double _Complex`.
+In `<complex.h>`, the macro `complex` expands to `_Complex` and `I`
+represents the imaginary unit.
+
+With `double complex z = 2.0 + 3.0 * I;`, `creal(z)` returns `2.0`
+and `cimag(z)` returns `3.0`.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ### Bytes and `sizeof`
 
@@ -240,7 +247,7 @@ size in bytes by `CHAR_BIT`.
 `sizeof` produces a `size_t`, an unsigned integer type declared in
 `<stddef.h>` and also available through `<stdio.h>`. To print it, use
 `printf("%zu\n", sizeof(int))` <sup>C99</sup>. See the other
-[format specifiers](./18-std-input-and-output.md#printing-values).
+[format specifiers](./18-standard-input-and-output.md#printing-values).
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
@@ -323,3 +330,7 @@ To turn text into an integer, parse it with
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [03. Preprocessor and macros](./03-preprocessor-and-macros.md) ·
+[Contents](./README.md#contents) ·
+[05. Variables](./05-variables.md) →

@@ -6,21 +6,23 @@ A *variable* names a **region of memory** to **store a value**.
 
 ### Identifiers and keywords
 
-A variable's name is an *identifier*.
+A variable's name is an *identifier*. For the basic character set,
+the following pattern describes its spelling.
 
 ```text
 ^[A-Za-z_][A-Za-z0-9_]*$
 ```
-<!-- TODO: 
-  - Fourth bullet needs further explanation!
--->
-- Start with a letter or an underscore (`_`), then use any combination of 
+
+- Start with a letter or an underscore (`_`), then use any combination of
   letters, digits and underscores.
 - **Identifiers** are **case-sensitive**, with a possible exception
   for external names in C89.
-- **Leading underscores** have **special reservation rules**.
+- At file scope, names beginning with `_` are reserved. Names beginning
+  with `__` or an underscore followed by an uppercase letter are
+  reserved in every scope.
 - C99 also allows certain other characters through **universal character
-names**, as in `caf\u00E9` for `café`.
+  names**. Write `\u` followed by four hexadecimal digits or `\U` followed
+  by eight. In `caf\u00E9`, the sequence `\u00E9` stands for `é`.
 
 **Significant characters**
 
@@ -201,7 +203,6 @@ they match.
 
 #### Scope
 
-<!-- TODO: 4th row requires better explanation! -->
 <table>
   <thead>
     <tr>
@@ -234,9 +235,10 @@ they match.
     <tr>
       <td>Function</td>
       <td>
-        Only labels have this scope. A label like <code>done:</code> marks a
-        statement. Within the same function, <code>goto done;</code> can jump to
-        that statement even if the label appears later.
+        Only labels have function scope. A <code>goto done;</code> inside a
+        nested block can refer to a <code>done:</code> label elsewhere in
+        the same function, even before the label appears. Another function
+        can use the same label name independently.
       </td>
     </tr>
   </tbody>
@@ -359,7 +361,7 @@ Putting it in `orders.h` would define `orders` in both `.c` files.
 
 ##### Internal linkage with `static`
 
-At file scope, `static` gives a function or variable name **internal linkage**. 
+At file scope, `static` gives a function or variable name **internal linkage**.
 Only the current translation unit can refer to it by name.
 
 ```c
@@ -403,7 +405,8 @@ also define its own `ticket_price` without a name conflict.
       <td>An object created by <code>malloc</code></td>
       <td>
         Until deallocated, usually with
-        <a href='./12-dynamic-memory-management.md'><code>free</code></a>.
+        <a href='./12-dynamic-memory-management.md#ownership-and-cleanup'>
+          <code>free</code></a>.
       </td>
     </tr>
   </tbody>
@@ -416,7 +419,7 @@ also define its own `ticket_price` without a name conflict.
 Inside a block, `int count = 0;` and `auto int count = 0;` mean the
 same thing. Each time we enter the block, we get a new `count`.
 
-Without an initializer, an automatic variable has an **indeterminate value**. 
+Without an initializer, an automatic variable has an **indeterminate value**.
 Reading it before assigning a value can cause **undefined behavior**.
 
 `return count;` gives the caller a copy of the value. Never return
@@ -462,3 +465,7 @@ C initializes `count` to `0` **once**. The first call leaves it at
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [04. Data types](./04-data-types.md) ·
+[Contents](./README.md#contents) ·
+[06. Expressions](./06-expressions.md) →

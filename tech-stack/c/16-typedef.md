@@ -55,3 +55,7 @@ depending on the structure's layout.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [15. Enumerations](./15-enumerations.md) ·
+[Contents](./README.md#contents) ·
+[17. Standard library](./17-standard-library.md) →

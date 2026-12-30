@@ -96,3 +96,7 @@ to learn who owns its result and how to release it.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [11. Characters and strings](./11-characters-and-strings.md) ·
+[Contents](./README.md#contents) ·
+[13. Structures](./13-structures.md) →

@@ -167,7 +167,7 @@ accept extra arguments. Its prototype must be visible at each call.
 
 A `va_list` tracks the current position. The caller must communicate
 how many arguments to read and which types to expect. A count works
-for a known type. [`printf`](./18-std-input-and-output.md#printing-values)
+for a known type. [`printf`](./18-standard-input-and-output.md#printing-values)
 uses a format string to convey both.
 
 ```c
@@ -225,3 +225,7 @@ by calling `va_end` and then `va_start` again.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [07. Control flow](./07-control-flow.md) ·
+[Contents](./README.md#contents) ·
+[09. Arrays](./09-arrays.md) →

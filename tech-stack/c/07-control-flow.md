@@ -127,3 +127,7 @@ a shared [cleanup path][cleanup] keeps every error exit consistent.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [06. Expressions](./06-expressions.md) ·
+[Contents](./README.md#contents) ·
+[08. Functions](./08-functions.md) →

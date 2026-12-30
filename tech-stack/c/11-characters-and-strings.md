@@ -32,7 +32,7 @@ of the selected literal.
 The functions in `<ctype.h>` accept `EOF` or a value representable as
 an `unsigned char`. For a plain `char ch`, use `isalpha((unsigned char)ch)`.
 Keep the `int` returned by
-[`getchar`](./18-std-input-and-output.md#reading-characters-and-lines)
+[`getchar`](./18-standard-input-and-output.md#reading-characters-and-lines)
 until you have checked for `EOF`.
 
 The digits `'0'` through `'9'` have consecutive values in C's execution
@@ -91,7 +91,7 @@ if (needed <= capacity) {
 
 Document whether a size includes the terminator and what happens
 when the buffer is too small. For example,
-[`snprintf`](./18-std-input-and-output.md#formatting-into-a-buffer)
+[`snprintf`](./18-standard-input-and-output.md#formatting-into-a-buffer)
 <sup>C99</sup> excludes the terminator from its return count and
 can write a partial result.
 
@@ -112,3 +112,7 @@ string. The assignment then overwrites the existing terminator.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [10. Pointers](./10-pointers.md) ·
+[Contents](./README.md#contents) ·
+[12. Dynamic memory management](./12-dynamic-memory-management.md) →

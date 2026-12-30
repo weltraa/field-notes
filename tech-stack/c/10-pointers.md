@@ -85,16 +85,19 @@ their own rules.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
-<!-- TODO: needs a better explanation -->
-
 ### The restrict qualifier <sup>C99</sup>
 
-If we access an object through a `restrict` pointer and the object is
-modified during the same execution of the block, all reads and writes
-to that object must go through that pointer or pointers derived from it.
+`restrict` tells the compiler how we will access an object during
+one execution of a block. For a function parameter, the guarantee
+applies to each call.
 
-The compiler can use this guarantee to optimize the code. Breaking it
-causes undefined behavior.
+- If the object is only read, independent pointers may read it.
+- If we access the object through a restricted pointer and the object
+  is modified, every read and write must use that pointer or a pointer
+  derived from it.
+
+The compiler can use this guarantee to optimize the code. Violating
+it causes undefined behavior.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
@@ -171,3 +174,7 @@ Postfix `++` binds more tightly than unary `*`, so `*p++` means
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [09. Arrays](./09-arrays.md) ·
+[Contents](./README.md#contents) ·
+[11. Characters and strings](./11-characters-and-strings.md) →

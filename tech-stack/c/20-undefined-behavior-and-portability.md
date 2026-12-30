@@ -90,7 +90,8 @@ read its previous value only to determine the new value to store.
 
 **Library calls**
 
-- Match each [`printf` conversion](./18-std-input-and-output.md#printing-values)
+- Match each
+  [`printf` conversion](./18-standard-input-and-output.md#printing-values)
   to the argument type. Use `%ld` for a `long` even if it has the same
   size as an `int`.
 - Use `memmove` when source and destination overlap. Overlapping copies
@@ -126,3 +127,6 @@ Check `CHAR_BIT` in `<limits.h>` for the number of bits in a byte.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [19. Error handling and assertions](./19-error-handling-and-assertions.md) ·
+[Contents](./README.md#contents)

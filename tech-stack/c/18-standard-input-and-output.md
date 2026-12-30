@@ -209,3 +209,7 @@ not equal the number of characters between them.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [17. Standard library](./17-standard-library.md) ·
+[Contents](./README.md#contents) ·
+[19. Error handling and assertions](./19-error-handling-and-assertions.md) →

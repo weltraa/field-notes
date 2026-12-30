@@ -60,3 +60,7 @@ a valid tag and reads only the corresponding member.
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ---
+
+← [13. Structures](./13-structures.md) ·
+[Contents](./README.md#contents) ·
+[15. Enumerations](./15-enumerations.md) →
