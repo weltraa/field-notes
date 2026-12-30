@@ -87,7 +87,8 @@ A failed match with `scanf` can leave unread input in `stdin`.
 
 If a numeric result cannot fit in its destination, the behavior is
 undefined. For integers of unknown range, read text, convert it with
-`strtol` from `<stdlib.h>` and check the range before assigning.
+[`strtol`](./19-error-handling-and-assertions.md#reading-errno) from
+`<stdlib.h>` and check the range before assigning.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
@@ -117,6 +118,93 @@ To measure the output without writing it, pass `NULL` and a capacity
 of zero to `snprintf`. Before allocating, check that the result is
 nonnegative and that the count plus one fits in `size_t`. Check the
 second call too. A large enough fixed buffer saves a formatting pass.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
+### Opening and closing files
+
+`fopen` connects a file to a stream. It returns a `FILE *` on success
+or `NULL` on failure. The stream tracks its position, buffered data,
+end-of-file indicator and error indicator.
+
+| Mode | Access | Existing file | Missing file |
+|---|---|---|---|
+| `"r"` | Read | Keep contents | Fail |
+| `"w"` | Write | **Erase contents** | Create |
+| `"a"` | Append | Write at the end | Create |
+| `"r+"` | Read and write | Keep contents | Fail |
+| `"w+"` | Read and write | **Erase contents** | Create |
+| `"a+"` | Read and append | Always write at the end | Create |
+
+Text streams may translate line endings. Add `b` for binary data,
+as in `"rb"` or `"wb+"`. `tmpfile()` opens a temporary binary update
+stream. Its file is removed on close or normal program termination.
+
+Call `fclose(file)` once. It returns `EOF` on failure. Buffered output
+may first report a write error during `fflush` or `fclose`. The stream
+is unusable after closing, even if the call failed.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
+### Switching between reading and writing
+
+On an **update stream** (a mode with `+`), the operation that comes
+first determines how to change direction.
+
+- **Write, then read.** Call `fflush(file)` or reposition the stream.
+- **Read, then write.** Reposition the stream unless the read
+  encountered end of file.
+
+Use `fflush(stdout)` to display a prompt before waiting for input.
+Using `fflush(stdin)` to discard input has no portable meaning.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
+### Checking reads and writes
+
+Test the read itself. `feof` reports an earlier attempt to read past
+the end and cannot predict whether the next read will succeed.
+
+```c
+char line[128];
+while (fgets(line, sizeof line, file) != NULL) {
+  fputs(line, stdout);
+}
+if (ferror(file)) {
+  fputs("Read error\n", stderr);
+}
+```
+
+- `fgetc(file)` returns an `int`. Check for `EOF` before converting it.
+- `fread` and `fwrite` report the number of **complete elements**
+  transferred. Use an element size of `1` to count bytes. Process
+  only the bytes read. A short write signals an error.
+- `ferror(file)` and `feof(file)` test the error and end-of-file
+  indicators. `clearerr(file)` clears both before a retry.
+
+For portable binary files, specify the encoding and byte order of
+each field. Writing a whole [structure](./13-structures.md#layout-and-padding)
+can include padding and machine-specific representations.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
+### Stream positions
+
+| Call | Effect |
+|---|---|
+| `ftell(file)` | Return a `long` position or `-1L` on failure. |
+| `fseek(file, offset, origin)` | Move to a position. Zero means success. |
+| `rewind(file)` | Return to the start and clear the error indicator. |
+| `fgetpos(file, &pos)` | Save the position in an `fpos_t` object. |
+| `fsetpos(file, &pos)` | Restore a saved position. |
+
+`SEEK_SET`, `SEEK_CUR` and `SEEK_END` measure from the start, current
+position and end. A successful seek clears the end-of-file indicator.
+Some streams cannot seek. `rewind` has no return value.
+
+For a text stream, use a zero offset or restore a successful `ftell`
+result with `SEEK_SET`. The difference between text positions need
+not equal the number of characters between them.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 

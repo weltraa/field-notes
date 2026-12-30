@@ -2,8 +2,8 @@
 
 ## Expressions
 
-<!-- TODO: "clarify changes something or does both." -->
-An *expression* can combine literals and operators to compute a **value**.
+An *expression* combines operands and operators to compute a **value**,
+produce a **side effect** such as updating a variable, or both.
 
 ### Literals
 
@@ -55,7 +55,7 @@ The spelling of a constant helps determine its type.
     <tr>
       <td><code>"A"</code></td>
       <td>
-        A <a href='./13-characters-and-strings.md'>string literal</a> containing
+        A <a href='./11-strings.md'>string literal</a> containing
         <code>'A'</code> and a terminating zero
       </td>
     </tr>
@@ -193,7 +193,7 @@ the last column says otherwise.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
-#### Arithmetic
+### Arithmetic
 
 | Operator | Operation |
 |---|---|
@@ -203,8 +203,12 @@ the last column says otherwise.
 | `/` | Division |
 | `%` | Remainder |
 
->[!NOTE]
-> The `%` operator requires integer operands.
+`%` requires integer operands. The
+[operand types](./04-data-types.md#type-conversions-and-casts) determine
+whether `/` performs integer or floating-point division. For negative
+integers, [rounding differs between editions][div].
+
+[div]: ./20-undefined-behavior-and-portability.md#portability-across-editions
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
@@ -240,6 +244,64 @@ are less than or equal to `10`.
 In `condition ? a : b`, C evaluates `a` if the condition is true or
 `b` if it is false. Only the selected expression is evaluated.
 The result can have a type other than `int`.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
+### Bitwise operators
+
+Bitwise operators work on individual bits of integer operands.
+The table shows the low four bits of each result.
+
+| Expression | Bits | Operation |
+|---|---|---|
+| `5U & 3U` | `0001` | AND sets a bit when both bits are set. |
+| `5U \| 3U` | `0111` | OR sets a bit when either bit is set. |
+| `5U ^ 3U` | `0110` | XOR sets a bit when the bits differ. |
+| `~5U` | `1010` | Complement flips every bit, including higher bits. |
+| `5U << 1` | `1010` | Shift left one place. |
+| `5U >> 1` | `0010` | Shift right one place. |
+
+`4U & 2U` gives `0` because the operands share no set bits.
+`4U && 2U` gives `1` because both operands are nonzero.
+
+**Flags and masks**
+
+A *mask* selects bits. `1U << n` selects bit `n`, counting from zero
+at the right. Combine masks with `|` to select several bits.
+
+| Goal | Expression |
+|---|---|
+| Set selected bits | `flags \|= mask` |
+| Clear selected bits | `flags &= ~mask` |
+| Toggle selected bits | `flags ^= mask` |
+| Test whether any selected bit is set | `(flags & mask) != 0` |
+| Test whether all selected bits are set | `(flags & mask) == mask` |
+
+Keep the parentheses around `flags & mask`. Equality binds more
+tightly than bitwise AND.
+
+**Promotions and shifts**
+
+The [integer promotions](./04-data-types.md#integer-promotions) apply
+before `~` and shifts. An `unsigned char` can promote to `int`, so
+`~` may flip more bits than expected. Use `value ^ 0x0FU` to flip
+only the low four bits.
+
+Use unsigned operands for bit patterns. The shift count must be
+nonnegative and smaller than the width of the promoted left operand.
+Right-shifting a negative value is implementation-defined. In C99,
+left-shifting a signed value has undefined behavior if the value is
+negative or the mathematical result does not fit in the result type.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
+### The `sizeof` operator
+
+`sizeof` gives the [size in bytes](./04-data-types.md#bytes-and-sizeof)
+of a type or expression. For an ordinary `int i`, `sizeof(i++)` gives
+`sizeof(int)` and leaves `i` unchanged. C evaluates the operand when
+its type is a [variable length array](./09-arrays.md#variable-length-arrays-c99)
+<sup>C99</sup>.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 

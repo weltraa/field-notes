@@ -278,7 +278,8 @@ inner variable. This is called *shadowing*. After the block ends,
 
 #### Linkage
 
-A *translation* unit is the complete piece of source code that the compiler processes as a single unit, after all preprocessing directives have been resolved.
+A [translation unit](./02-compilation-and-linking.md#translation-units)
+is the source file after preprocessing, including its headers.
 
 <table>
   <thead>
@@ -402,7 +403,7 @@ also define its own `ticket_price` without a name conflict.
       <td>An object created by <code>malloc</code></td>
       <td>
         Until deallocated, usually with
-        <a href='./x-dynamic-memory-management.md'><code>free</code></a>.
+        <a href='./12-dynamic-memory-management.md'><code>free</code></a>.
       </td>
     </tr>
   </tbody>

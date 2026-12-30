@@ -37,7 +37,7 @@ Document the function's **preconditions** (what the caller must ensure)
 and **postconditions** (what the function guarantees on return) alongside
 its prototype.
 
-`static` gives a function [internal linkage](./x-variables.md#linkage).
+`static` gives a function [internal linkage](./05-variables.md#linkage).
 When a header defines a `static inline` <sup>C99</sup> function,
 each translation unit that includes the header gets its own copy.
 
@@ -48,7 +48,7 @@ each translation unit that includes the header gets its own copy.
 C passes arguments **by value**. In `max(3, 5)`, the **parameters**
 `a` and `b` receive copies of the **arguments** `3` and `5`.
 To modify the caller's object, pass
-[a pointer to it](./x-pointers.md#addresses-and-values).
+[a pointer to it](./10-pointers.md#addresses-and-values).
 
 - With a prototype, C converts each argument for a named parameter
   to that parameter's type.
@@ -167,7 +167,7 @@ accept extra arguments. Its prototype must be visible at each call.
 
 A `va_list` tracks the current position. The caller must communicate
 how many arguments to read and which types to expect. A count works
-for a known type. [`printf`](./x-std-input-and-output.md#printing-values)
+for a known type. [`printf`](./18-std-input-and-output.md#printing-values)
 uses a format string to convey both.
 
 ```c

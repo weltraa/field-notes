@@ -80,7 +80,7 @@ object is a plain `int`, we can still modify it by its own name.
 A `void*` can hold the address of an object. C allows conversion
 from `int*` to `void*` and back without a cast. Preserve qualifiers
 by using `const void*` for a `const int*`.
-[Function pointers](./x-functions.md#function-pointers) have
+[Function pointers](./08-functions.md#function-pointers) have
 their own rules.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>

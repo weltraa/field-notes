@@ -7,12 +7,32 @@
 A condition can be a number or a pointer. Zero and a null pointer
 count as false. A negative number counts as true.
 
-| Form | Use it to… |
-|---|---|
-| `if (ready) { serve(); }` | Run a statement only when a condition holds. |
-| `if (ready) { serve(); } else { wait(); }` | Choose one of two paths. |
-| `if (n < 0) ... else if (n == 0) ... else ...` | Try conditions in order and take the first match. |
-| `label = ready ? "Serve" : "Wait";` | Choose a value for an expression. |
+<table>
+  <thead>
+    <tr>
+      <th>Form</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>if (ready) { run(); }</code></td>
+      <td>Run a statement only when a condition holds.</td>
+    </tr>
+    <tr>
+      <td><code>if (ready) { run(); } else { wait(); }</code></td>
+      <td>Choose one of two paths.</td>
+    </tr>
+    <tr>
+      <td><code>if (n &lt; 0) ... else if (n == 0) ... else ...</code></td>
+      <td>Try conditions in order and take the first match.</td>
+    </tr>
+    <tr>
+      <td><code>label = ready ? &quot;Run&quot; : &quot;Wait&quot;;</code></td>
+      <td>Choose a value for an expression.</td>
+    </tr>
+  </tbody>
+</table>
 
 With nested conditions, an `else` belongs to the nearest unmatched
 `if` allowed by the syntax. Use braces to make that choice visible.
@@ -26,28 +46,21 @@ A `switch` works well for a set of distinct integer values. A
 character constant such as `'S'` is an integer too.
 
 ```c
-#include <stdio.h>
+char size = 'm';
+int code;
 
-int main(void) {
-  char size = 'm';
-  int cups;
-
-  switch (size) {
+switch (size) {
   case 's':
   case 'S':
-    cups = 1;
+    code = 1;
     break;
   case 'm':
   case 'M':
-    cups = 2;
+    code = 2;
     break;
   default:
-    cups = 0;
+    code = 0;
     break;
-  }
-
-  printf("%d\n", cups);  /* => 2 */
-  return 0;
 }
 ```
 
@@ -64,9 +77,10 @@ Either `enum { CAPACITY = 10 };` or `#define CAPACITY 10` makes
 `case 250:`. The label `case price:` is invalid because reading a
 `const` object does not yield an integer constant expression.
 
-To declare a local variable immediately after a label, put a block
-there, as in `case 'S': { int cups = 1; serve(cups); break; }`.
-In both editions a label must precede a statement.
+A label must precede a statement. To declare a variable immediately
+after a label, put the declaration inside a block.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ### Choosing a loop
 
@@ -81,10 +95,19 @@ whether to enter the body. The third runs after the body. Any of the
 three can be omitted. An omitted test counts as true, so `for (;;)`
 keeps going until something else transfers control.
 
+In a `for` loop, `continue` runs the update before the next test.
+In a `while` loop, it jumps straight to the test. When rewriting a
+`for` as a `while`, make sure `continue` cannot skip a required update.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
 ### Loop-local declarations <sup>C99</sup>
-Since C99, variables can be declared directly in the initialization clause of a 
-for loop, limiting their scope to that loop. In C89, they must be declared at 
-the beginning of the enclosing block and can be initialized in the for header.
+
+In `for (int i = 0; i < n; ++i)`, the scope of `i` ends with the loop.
+In C89, declare `i` at the start of the enclosing block and initialize
+it in the loop header with `for (i = 0; i < n; ++i)`.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
 
 ### Leaving a block
 
@@ -96,9 +119,10 @@ the beginning of the enclosing block and can be initialized in the for header.
 | `goto cleanup;` | At the label `cleanup:` in this function. |
 
 Inside a `switch` nested in a loop, `break` leaves the switch and
-`continue` targets the loop. For several resources that need releasing,
-a shared [cleanup path](./x-error-handling-and-assertions.md) can
-keep every error exit consistent.
+`continue` targets the loop. When several resources need releasing,
+a shared [cleanup path][cleanup] keeps every error exit consistent.
+
+[cleanup]: ./19-error-handling-and-assertions.md#a-shared-cleanup-path
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
