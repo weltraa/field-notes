@@ -44,6 +44,12 @@
         Ruby
       </a>
     </li>
+    <li>
+      <a href='./tech-stack/cpp/'>
+        <img src='assets/logos/CPP.svg' alt='' width='16'>
+        C++23
+      </a>
+    </li>
   </ol>
 </details>
 
