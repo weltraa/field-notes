@@ -98,4 +98,76 @@ causes undefined behavior.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
+### Pointer arithmetic
+
+C defines `p[i]` as `*(p + i)`. The offset `i` counts **elements**.
+For an `int*`, one step spans one `int`. For a pointer to a row of
+three integers, one step spans the whole row. Multiplying the offset
+by `sizeof *p` would scale it twice.
+
+An index can be negative if it still selects an element of the same
+array. If `p` points to `nums[1]`, then `p[-1]` refers to `nums[0]`.
+
+We can add or subtract an integer offset. C disallows adding two
+pointers and performing arithmetic on `void*` or function pointers.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
+### Traversing an array
+
+For an array `nums` of `n` elements, `nums + n` points **one past the
+end**. To traverse the range `[first, end)`, start at `first` and stop
+as soon as `p == end`.
+
+```c
+int nums[] = { 3, 5, 2 };
+int *p = nums;
+int *end = nums + sizeof nums / sizeof nums[0];
+int sum = 0;
+
+while (p != end) {
+  sum += *p;
+  ++p;
+}
+```
+
+To walk backward, start at `end`. While `p != nums`, decrement `p`
+**before** reading `*p`.
+
+Dereferencing `end` has **undefined behavior**. So does forming a
+pointer before the first element or beyond `end`, even if we never
+dereference it.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
+### Subtracting and comparing pointers
+
+When working with arrays, subtract or order pointers (`<`, `<=`, `>`,
+`>=`) only within the same array, including its one-past position.
+Equality tests (`==`, `!=`) also work with compatible pointers into
+different arrays.
+
+`end - first` gives the signed distance in **elements**. The result
+must fit in `ptrdiff_t`, a signed integer type defined in `<stddef.h>`.
+Use `%td` <sup>C99</sup> to print it. C89 has no dedicated conversion.
+
+If `p` points to an element of the array `nums`, `p - nums` gives
+that element's zero-based index.
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
+### Incrementing a pointer or an element
+
+Postfix `++` binds more tightly than unary `*`, so `*p++` means
+`*(p++)`. Parentheses in `(*p)++` apply the increment to the element.
+
+| Expression | What changes? | Value produced |
+|---|---|---|
+| `*p++` | `p` advances | Value at the original position |
+| `*++p` | `p` advances | Value at the new position |
+| `(*p)++` | `*p` increases by one | Original value of the element |
+| `++(*p)` | `*p` increases by one | Updated value of the element |
+
+<p align='right'>(<a href='#top'>back to top</a>)</p>
+
 ---
