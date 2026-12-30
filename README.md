@@ -38,6 +38,12 @@
         TypeScript
       </a>
     </li>
+    <li>
+      <a href='./tech-stack/ruby/'>
+        <img src='assets/logos/Ruby.svg' alt='' width='16'>
+        Ruby
+      </a>
+    </li>
   </ol>
 </details>
 
