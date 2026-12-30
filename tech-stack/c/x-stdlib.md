@@ -56,9 +56,9 @@ library. The last three entered the standard between the two editions.
 
 Familiar headers grew too. Look for
 [`snprintf`](./x-std-input-and-output.md#formatting-into-a-buffer)
-in `<stdio.h>`, [`va_copy`](./20-variadic-functions.md) in `<stdarg.h>`,
-`strtof` and `strtoll` in `<stdlib.h>`, and `round`, `isfinite` and
-`isnan` in `<math.h>`.
+in `<stdio.h>`, [`va_copy`](./x-functions.md#forwarding-and-copying-arguments)
+in `<stdarg.h>`, `strtof` and `strtoll` in `<stdlib.h>`, and `round`,
+`isfinite` and `isnan` in `<math.h>`.
 
 <p align='right'>(<a href='#top'>back to top</a>)</p>
 
