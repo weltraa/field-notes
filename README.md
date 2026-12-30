@@ -50,6 +50,12 @@
         C++23
       </a>
     </li>
+    <li>
+      <a href='./tech-stack/go/'>
+        <img src='assets/logos/Go.svg' alt='' width='16'>
+        Go 1.27.5
+      </a>
+    </li>
   </ol>
 </details>
 
