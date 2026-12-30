@@ -32,6 +32,12 @@
         JavaScript
       </a>
     </li>
+    <li>
+      <a href='./tech-stack/ts/'>
+        <img src='assets/logos/TS.svg' alt='' width='16'>
+        TypeScript
+      </a>
+    </li>
   </ol>
 </details>
 
